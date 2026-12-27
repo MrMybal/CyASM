@@ -1,0 +1,5 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(CyDSP @cyasm_cydsp_version@ CONFIG)
+include("${CMAKE_CURRENT_LIST_DIR}/CyASMTargets.cmake")
+check_required_components(CyASM)

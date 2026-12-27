@@ -1,0 +1,43 @@
+{
+  "version": 5,
+  "cmakeMinimumRequired": { "major": 3, "minor": 24, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "windows-x64",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/windows-x64"
+    },
+    {
+      "name": "validation",
+      "inherits": "windows-x64",
+      "binaryDir": "${sourceDir}/build/validation",
+      "cacheVariables": {
+        "CYASM_BUILD_TESTS": "ON",
+        "CYASM_BUILD_TOOLS": "ON",
+        "CYASM_PYTHON": "${sourceDir}/.venv/Scripts/python.exe"
+      }
+    },
+    {
+      "name": "validation-asan",
+      "inherits": "windows-x64",
+      "binaryDir": "${sourceDir}/build/validation-asan",
+      "cacheVariables": {
+        "CYASM_BUILD_TESTS": "ON",
+        "CYASM_BUILD_TOOLS": "ON",
+        "CYASM_SANITIZE_ADDRESS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "windows-x64", "configurePreset": "windows-x64", "configuration": "Release" },
+    { "name": "validation", "configurePreset": "validation", "configuration": "Release" },
+    { "name": "validation-asan", "configurePreset": "validation-asan", "configuration": "Release" }
+  ],
+  "testPresets": [
+    { "name": "validation", "configurePreset": "validation", "configuration": "Release",
+      "output": { "outputOnFailure": true } },
+    { "name": "validation-asan", "configurePreset": "validation-asan", "configuration": "Release",
+      "output": { "outputOnFailure": true } }
+  ]
+}

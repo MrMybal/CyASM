@@ -1,0 +1,1071 @@
+{
+  "schemaVersion": 1,
+  "name": "CyASM",
+  "version": "0.1.0",
+  "defaultLocale": "en",
+  "locales": [
+    {
+      "code": "en",
+      "label": "English"
+    },
+    {
+      "code": "fr",
+      "label": "Français"
+    }
+  ],
+  "aliases": {},
+  "pages": [
+    {
+      "id": "analysis",
+      "title": "Build a model from recordings",
+      "description": "Choose takes, split successive notes and resolve octave or timbre errors.",
+      "section": "Python",
+      "order": 3,
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"takes\">Pick the takes<a class=\"heading-anchor\" href=\"#/en/analysis/takes\" aria-label=\"Link to Pick the takes\">#</a></h2><p>Use one clearly pitched note at a time. Leave the attack and release intact. Start with a pitch every three or four semitones and reserve one recording between them for comparison. The following example uses three separate WAV files.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">.venv\\Scripts\\python -m cyasm analyse a3.wav c4.wav e4.wav --name Reed --out trio.cyasm --split off</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">.venv\\Scripts\\python -m cyasm evaluate trio.cyasm a3.wav c4.wav e4.wav</span></code></pre></div><p>Keep the recordings in the same order for <code>evaluate</code>. Review the <code>zones</code> array before adding more takes. A note an octave too low often needs a pitch hint.</p>\n<h2 id=\"split\">Split one long take<a class=\"heading-anchor\" href=\"#/en/analysis/split\" aria-label=\"Link to Split one long take\">#</a></h2><ul>\n<li><code>--split auto</code> looks for separate notes in recordings longer than four seconds and splits when it finds at least two.</li>\n<li><code>--split on</code> also examines shorter recordings. The selection can retain up to three velocity layers per pitch. Check <code>splits</code> for <code>notesFound</code> and the number of zones.</li>\n<li><code>--split off</code> keeps one zone per file. Use it if a long decay is mistaken for another note.</li>\n</ul>\n<p><code>--note 69</code> supplies a MIDI pitch hint and <code>--velocity 0.8</code> sets the velocity. Each override applies to every take in the command. Reserve a fixed pitch for files of the same note.</p>\n<h2 id=\"options\">Shape the model<a class=\"heading-anchor\" href=\"#/en/analysis/options\" aria-label=\"Link to Shape the model\">#</a></h2><table>\n<thead>\n<tr>\n<th>Option</th>\n<th>When to try it</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>--partials inharmonic</code></td>\n<td>The modes of a bell or bar do not line up with whole multiples of its fundamental.</td>\n</tr>\n<tr>\n<td><code>--partials harmonic</code></td>\n<td>A sustained tone with vibrato has been classified as inharmonic.</td>\n</tr>\n<tr>\n<td><code>--kind string</code></td>\n<td>Try a physical string for a plucked note. Check the returned <code>kind</code>.</td>\n</tr>\n<tr>\n<td><code>--kind partials</code></td>\n<td>Keep partials for comparison with the string.</td>\n</tr>\n<tr>\n<td><code>--loop on</code> or <code>--loop off</code></td>\n<td>Listen to a long sustain or preserve a natural decay.</td>\n</tr>\n<tr>\n<td><code>--no-attack</code></td>\n<td>Compare the start without the separate attack component.</td>\n</tr>\n<tr>\n<td><code>--jobs 1</code></td>\n<td>Limit simultaneous analyses when long recordings use too much memory.</td>\n</tr>\n</tbody></table>\n<h2 id=\"extras\">Optional packages<a class=\"heading-anchor\" href=\"#/en/analysis/extras\" aria-label=\"Link to Optional packages\">#</a></h2><p>WAV input supports 8, 16, 24 and 32-bit PCM and 32 or 64-bit floating point. For formats such as FLAC or AIFF, install the <code>audio</code> extra with <code>.venv\\Scripts\\python -m pip install -e &quot;python[audio]&quot;</code>.</p>\n<p>The <code>refine</code> extra requires PyTorch, which can be a large download. Use <code>--refine --device cpu</code> to refine partials. Refinement processes one note at a time and skips physical strings. <a href=\"#/en/compare/scores\">Compare the result</a> before replacing the previous model.</p>\n",
+      "text": "Pick the takes # Use one clearly pitched note at a time. Leave the attack and release intact. Start with a pitch every three or four semitones and reserve one recording between them for comparison. The following example uses three separate WAV files. powershell Copy .venv\\Scripts\\python -m cyasm analyse a3.wav c4.wav e4.wav --name Reed --out trio.cyasm --split off .venv\\Scripts\\python -m cyasm evaluate trio.cyasm a3.wav c4.wav e4.wav Keep the recordings in the same order for evaluate . Review the zones array before adding more takes. A note an octave too low often needs a pitch hint. Split one long take # --split auto looks for separate notes in recordings longer than four seconds and splits when it finds at least two. --split on also examines shorter recordings. The selection can retain up to three velocity layers per pitch. Check splits for notesFound and the number of zones. --split off keeps one zone per file. Use it if a long decay is mistaken for another note. --note 69 supplies a MIDI pitch hint and --velocity 0.8 sets the velocity. Each override applies to every take in the command. Reserve a fixed pitch for files of the same note. Shape the model # Option When to try it --partials inharmonic The modes of a bell or bar do not line up with whole multiples of its fundamental. --partials harmonic A sustained tone with vibrato has been classified as inharmonic. --kind string Try a physical string for a plucked note. Check the returned kind . --kind partials Keep partials for comparison with the string. --loop on or --loop off Listen to a long sustain or preserve a natural decay. --no-attack Compare the start without the separate attack component. --jobs 1 Limit simultaneous analyses when long recordings use too much memory. Optional packages # WAV input supports 8, 16, 24 and 32-bit PCM and 32 or 64-bit floating point. For formats such as FLAC or AIFF, install the audio extra with .venv\\Scripts\\python -m pip install -e \"python[audio]\" . The refine extra requires PyTorch, which can be a large download. Use --refine --device cpu to refine partials. Refinement processes one note at a time and skips physical strings. Compare the result before replacing the previous model. .venv\\Scripts\\python -m cyasm analyse a3.wav c4.wav e4.wav --name Reed --out trio.cyasm --split off .venv\\Scripts\\python -m cyasm evaluate trio.cyasm a3.wav c4.wav e4.wav",
+      "headings": [
+        {
+          "id": "takes",
+          "text": "Pick the takes",
+          "level": 2
+        },
+        {
+          "id": "split",
+          "text": "Split one long take",
+          "level": 2
+        },
+        {
+          "id": "options",
+          "text": "Shape the model",
+          "level": 2
+        },
+        {
+          "id": "extras",
+          "text": "Optional packages",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "takes",
+          "start": 17,
+          "end": 590
+        },
+        {
+          "anchor": "split",
+          "start": 613,
+          "end": 1157
+        },
+        {
+          "anchor": "options",
+          "start": 1176,
+          "end": 1757
+        },
+        {
+          "anchor": "extras",
+          "start": 1778,
+          "end": 2210
+        }
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "code": ".venv\\Scripts\\python -m cyasm analyse a3.wav c4.wav e4.wav --name Reed --out trio.cyasm --split off\n.venv\\Scripts\\python -m cyasm evaluate trio.cyasm a3.wav c4.wav e4.wav",
+      "assets": [],
+      "links": [
+        "#/en/compare/scores"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "compare",
+      "title": "Listen, measure and convert",
+      "description": "Compare a zone with its source or test a pitch held out of the model.",
+      "section": "Python",
+      "order": 4,
+      "parent": "analysis",
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"render\">Render a note<a class=\"heading-anchor\" href=\"#/en/compare/render\" aria-label=\"Link to Render a note\">#</a></h2><p>Use <code>render</code> to write 48 kHz floating-point WAV audio. The default is two seconds in stereo. <code>--held</code> sets the time of the key release in seconds. Leave time after it with <code>--seconds</code>. Select a single zone by its zero-based index or omit <code>--zone</code> to play the whole instrument.</p>\n<p>For the <a href=\"#/en/analysis/takes\">three-note model</a>, the first command isolates the second zone. The second command compares the whole model at D4 with an unused recording of D4.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">.venv\\Scripts\\python -m cyasm render trio.cyasm --zone 1 --mono --out zone.wav</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">.venv\\Scripts\\python -m cyasm evaluate trio.cyasm d4.wav --note 62 --velocity 0.8</span></code></pre></div><h2 id=\"scores\">Read the comparison<a class=\"heading-anchor\" href=\"#/en/compare/scores\" aria-label=\"Link to Read the comparison\">#</a></h2><p>Without <code>--note</code>, supply one file per zone in the original order. With <code>--note</code>, every input is compared at that pitch. Match the velocity to the reference performance.</p>\n<table>\n<thead>\n<tr>\n<th>JSON field</th>\n<th>How to read it</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>levelDb</code></td>\n<td>Difference in RMS level. Positive means the rendering is louder. Aim for zero.</td>\n</tr>\n<tr>\n<td><code>bandErrorDb</code></td>\n<td>Average level difference across audible third-octave bands over time. Smaller is closer.</td>\n</tr>\n<tr>\n<td><code>spectralLoss</code></td>\n<td>Spectral distance at several time scales. Zero means matching spectra in this measure.</td>\n</tr>\n<tr>\n<td><code>peakDb</code></td>\n<td>Peak of a rendered file. Leave headroom before converting it to integer audio.</td>\n</tr>\n</tbody></table>\n<p>Listen to the onset, sustain and release separately. A short click or two vibratos beating against each other can be easy to hear even with a small average error.</p>\n<h2 id=\"convert\">Convert CyDaw models<a class=\"heading-anchor\" href=\"#/en/compare/convert\" aria-label=\"Link to Convert CyDaw models\">#</a></h2><div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\">.venv\\Scripts\\python -m cyasm convert bell.cysound --out bell.cyasm</span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\">.venv\\Scripts\\python -m cyasm convert a.cysound b.cysound --out converted</span></code></pre></div><p>A single input can name its output file directly. With multiple inputs, <code>--out</code> names a directory. Choose distinct input stems to avoid overwriting a result. Conversion reads existing zones without analyzing the original recordings. Supply the correct <a href=\"#/en/files/metadata\">origin and license</a> when known.</p>\n",
+      "text": "Render a note # Use render to write 48 kHz floating-point WAV audio. The default is two seconds in stereo. --held sets the time of the key release in seconds. Leave time after it with --seconds . Select a single zone by its zero-based index or omit --zone to play the whole instrument. For the three-note model , the first command isolates the second zone. The second command compares the whole model at D4 with an unused recording of D4. powershell Copy .venv\\Scripts\\python -m cyasm render trio.cyasm --zone 1 --mono --out zone.wav .venv\\Scripts\\python -m cyasm evaluate trio.cyasm d4.wav --note 62 --velocity 0.8 Read the comparison # Without --note , supply one file per zone in the original order. With --note , every input is compared at that pitch. Match the velocity to the reference performance. JSON field How to read it levelDb Difference in RMS level. Positive means the rendering is louder. Aim for zero. bandErrorDb Average level difference across audible third-octave bands over time. Smaller is closer. spectralLoss Spectral distance at several time scales. Zero means matching spectra in this measure. peakDb Peak of a rendered file. Leave headroom before converting it to integer audio. Listen to the onset, sustain and release separately. A short click or two vibratos beating against each other can be easy to hear even with a small average error. Convert CyDaw models # powershell Copy .venv\\Scripts\\python -m cyasm convert bell.cysound --out bell.cyasm .venv\\Scripts\\python -m cyasm convert a.cysound b.cysound --out converted A single input can name its output file directly. With multiple inputs, --out names a directory. Choose distinct input stems to avoid overwriting a result. Conversion reads existing zones without analyzing the original recordings. Supply the correct origin and license when known. .venv\\Scripts\\python -m cyasm render trio.cyasm --zone 1 --mono --out zone.wav .venv\\Scripts\\python -m cyasm evaluate trio.cyasm d4.wav --note 62 --velocity 0.8 .venv\\Scripts\\python -m cyasm convert bell.cysound --out bell.cyasm .venv\\Scripts\\python -m cyasm convert a.cysound b.cysound --out converted",
+      "headings": [
+        {
+          "id": "render",
+          "text": "Render a note",
+          "level": 2
+        },
+        {
+          "id": "scores",
+          "text": "Read the comparison",
+          "level": 2
+        },
+        {
+          "id": "convert",
+          "text": "Convert CyDaw models",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "code-2-L1",
+        "code-2-L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "render",
+          "start": 16,
+          "end": 615
+        },
+        {
+          "anchor": "scores",
+          "start": 638,
+          "end": 1367
+        },
+        {
+          "anchor": "convert",
+          "start": 1391,
+          "end": 1829
+        }
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "code": ".venv\\Scripts\\python -m cyasm render trio.cyasm --zone 1 --mono --out zone.wav\n.venv\\Scripts\\python -m cyasm evaluate trio.cyasm d4.wav --note 62 --velocity 0.8\n.venv\\Scripts\\python -m cyasm convert bell.cysound --out bell.cyasm\n.venv\\Scripts\\python -m cyasm convert a.cysound b.cysound --out converted",
+      "assets": [],
+      "links": [
+        "#/en/analysis/takes",
+        "#/en/files/metadata"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "controls",
+      "title": "Adjust voices and replace a model",
+      "description": "Decide which thread changes settings and which notes adopt an edited sound.",
+      "section": "C++",
+      "order": 7,
+      "parent": "integration",
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"settings\">Change the sound<a class=\"heading-anchor\" href=\"#/en/controls/settings\" aria-label=\"Link to Change the sound\">#</a></h2><p>On the audio thread, copy the last settings and edit the fields you need. This raises the spectral slope by 2 dB per octave relative to a flat setting and reduces the noise component.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"L1\" data-line=\"1\"><span class=\"token keyword\">auto</span> next <span class=\"token operator\">=</span> synth<span class=\"token punctuation\">.</span><span class=\"token function\">settings</span><span class=\"token punctuation\">(</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L2\" data-line=\"2\">next<span class=\"token punctuation\">.</span>brightness <span class=\"token operator\">=</span> <span class=\"token number\">2.0f</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L3\" data-line=\"3\">next<span class=\"token punctuation\">.</span>noise <span class=\"token operator\">=</span> <span class=\"token number\">0.6f</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L4\" data-line=\"4\"><span class=\"token keyword\">const</span> <span class=\"token keyword\">auto</span> status <span class=\"token operator\">=</span> synth<span class=\"token punctuation\">.</span><span class=\"token function\">setSettings</span><span class=\"token punctuation\">(</span>next<span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span></code></pre></div><p>Check for <code>Status::ok</code>. Levels <code>harmonics</code>, <code>noise</code> and <code>attack</code> accept 0 to 2. <code>brightness</code> accepts −24 to +24 dB per octave. Set <code>pitchCurve</code> to zero to suppress the recorded pitch curve. <code>speed</code> changes how fast the frames play, from 0.25 to 4 times the original rate.</p>\n<p>Settings move toward their targets over about 50 ms. Large level changes can still produce audible steps. Try smaller moves and listen to a held note.</p>\n<h2 id=\"limits\">Limit the cost<a class=\"heading-anchor\" href=\"#/en/controls/limits\" aria-label=\"Link to Limit the cost\">#</a></h2><p>Prepare 1–128 voices and 1–1024 partials per note. The defaults are 16 and 96. Use <code>setVoiceLimit</code> and <code>setPartialLimit</code> on the audio thread to reduce the live limits within the prepared capacity. Displaced notes fade out over 5 ms. <code>activeNotes()</code> excludes those fades. <code>reset()</code> silences the instrument immediately and lifts the pedal.</p>\n<h2 id=\"replace\">Switch models<a class=\"heading-anchor\" href=\"#/en/controls/replace\" aria-label=\"Link to Switch models\">#</a></h2><p>Call <code>setModel</code> and <code>collect</code> on a single control thread. The audio thread picks up a change on the next <code>process</code> call.</p>\n<ul>\n<li><code>ModelChange::nextNotes</code> leaves existing notes on their original sound.</li>\n<li><code>ModelChange::heldNotes</code> lets held notes follow an edit if the zone layout still matches in count, pitch and velocity. Otherwise they finish on the old sound.</li>\n</ul>\n<p><code>collect()</code> releases unused models and returns the number still held, including the current model. If <code>setModel</code> returns <code>update_queue_full</code>, allow playback to progress and retry later from the control thread. Never wait in the callback.</p>\n<p>Stop both threads before moving, destroying or preparing the instrument again. Repeating <code>prepare</code> keeps the last model and resets notes, settings and limits.</p>\n",
+      "text": "Change the sound # On the audio thread, copy the last settings and edit the fields you need. This raises the spectral slope by 2 dB per octave relative to a flat setting and reduces the noise component. cpp Copy auto next = synth . settings ( ) ; next . brightness = 2.0f ; next . noise = 0.6f ; const auto status = synth . setSettings ( next ) ; Check for Status::ok . Levels harmonics , noise and attack accept 0 to 2. brightness accepts −24 to +24 dB per octave. Set pitchCurve to zero to suppress the recorded pitch curve. speed changes how fast the frames play, from 0.25 to 4 times the original rate. Settings move toward their targets over about 50 ms. Large level changes can still produce audible steps. Try smaller moves and listen to a held note. Limit the cost # Prepare 1–128 voices and 1–1024 partials per note. The defaults are 16 and 96. Use setVoiceLimit and setPartialLimit on the audio thread to reduce the live limits within the prepared capacity. Displaced notes fade out over 5 ms. activeNotes() excludes those fades. reset() silences the instrument immediately and lifts the pedal. Switch models # Call setModel and collect on a single control thread. The audio thread picks up a change on the next process call. ModelChange::nextNotes leaves existing notes on their original sound. ModelChange::heldNotes lets held notes follow an edit if the zone layout still matches in count, pitch and velocity. Otherwise they finish on the old sound. collect() releases unused models and returns the number still held, including the current model. If setModel returns update_queue_full , allow playback to progress and retry later from the control thread. Never wait in the callback. Stop both threads before moving, destroying or preparing the instrument again. Repeating prepare keeps the last model and resets notes, settings and limits. auto next = synth.settings(); next.brightness = 2.0f; next.noise = 0.6f; const auto status = synth.setSettings(next);",
+      "headings": [
+        {
+          "id": "settings",
+          "text": "Change the sound",
+          "level": 2
+        },
+        {
+          "id": "limits",
+          "text": "Limit the cost",
+          "level": 2
+        },
+        {
+          "id": "replace",
+          "text": "Switch models",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "searchSections": [
+        {
+          "anchor": "settings",
+          "start": 19,
+          "end": 757
+        },
+        {
+          "anchor": "limits",
+          "start": 775,
+          "end": 1104
+        },
+        {
+          "anchor": "replace",
+          "start": 1121,
+          "end": 1852
+        }
+      ],
+      "languages": [
+        "cpp"
+      ],
+      "code": "auto next = synth.settings();\nnext.brightness = 2.0f;\nnext.noise = 0.6f;\nconst auto status = synth.setSettings(next);",
+      "assets": [],
+      "links": [],
+      "kind": "guide"
+    },
+    {
+      "id": "files",
+      "title": "Read and write .cyasm files",
+      "description": "Keep recording credits and handle a refused model without losing the previous one.",
+      "section": "Reference",
+      "order": 8,
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"metadata\">Describe the source<a class=\"heading-anchor\" href=\"#/en/files/metadata\" aria-label=\"Link to Describe the source\">#</a></h2><p>A <code>cyasm::Model</code> contains UTF-8 metadata and a shared, immutable <code>sound</code>. Specify <code>--name</code>, <code>--origin</code> and <code>--licence</code> when analyzing a recording. The origin defaults to the input filenames. Conversion also accepts <code>--origin</code> and <code>--licence</code>. An empty license means the terms are unknown.</p>\n<p>Use the actual terms of the recordings. A model can contain the start of a recording, so check the source permissions before sharing it.</p>\n<h2 id=\"buffers\">Exchange bytes<a class=\"heading-anchor\" href=\"#/en/files/buffers\" aria-label=\"Link to Exchange bytes\">#</a></h2><p>The host opens and saves files. Outside the callback, use <code>readModel(bytes, model)</code> to validate a complete buffer. To serialize a successfully loaded model, supply an output vector.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">std<span class=\"token double-colon punctuation\">::</span>vector<span class=\"token operator\">&lt;</span>std<span class=\"token double-colon punctuation\">::</span>byte<span class=\"token operator\">></span> bytes<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L2\" data-line=\"2\"><span class=\"token keyword\">const</span> <span class=\"token keyword\">auto</span> status <span class=\"token operator\">=</span> cyasm<span class=\"token double-colon punctuation\">::</span><span class=\"token function\">writeModel</span><span class=\"token punctuation\">(</span>model<span class=\"token punctuation\">.</span>info<span class=\"token punctuation\">,</span> <span class=\"token operator\">*</span>model<span class=\"token punctuation\">.</span>sound<span class=\"token punctuation\">,</span> bytes<span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span></code></pre></div><p>Write the bytes only after <code>Status::ok</code>. By default, tables are packed only when the values can be reconstructed exactly. Pass <code>{.rounded = true}</code> as a fourth argument to allow rounding. Failed reads and writes leave the destination untouched.</p>\n<h2 id=\"errors\">Diagnose a failed read<a class=\"heading-anchor\" href=\"#/en/files/errors\" aria-label=\"Link to Diagnose a failed read\">#</a></h2><p>Format version 1 starts with a 24-byte header containing the signature, version, byte count and CRC-32. Use <code>cyasm::readErrorText(status)</code> for a readable explanation.</p>\n<table>\n<thead>\n<tr>\n<th>Status</th>\n<th>What to check</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>unsupported_format</code></td>\n<td>Confirm the signature. A <code>.cysound</code> needs <a href=\"#/en/compare/convert\">conversion</a>.</td>\n</tr>\n<tr>\n<td><code>incompatible_version</code></td>\n<td>Open the file with a reader for its version. Keep the original header intact.</td>\n</tr>\n<tr>\n<td><code>end_of_stream</code></td>\n<td>Read the entire file or obtain a complete copy.</td>\n</tr>\n<tr>\n<td><code>io_error</code></td>\n<td>Check the length and integrity of the transfer.</td>\n</tr>\n<tr>\n<td><code>invalid_argument</code></td>\n<td>The model data cannot be played. Rebuild it from the original notes.</td>\n</tr>\n<tr>\n<td><code>allocation_failed</code></td>\n<td>Free memory on the control side before loading again.</td>\n</tr>\n</tbody></table>\n<p>Keep playing the current instrument until a replacement has been read successfully. Then <a href=\"#/en/controls/replace\">choose how to switch models</a>.</p>\n",
+      "text": "Describe the source # A cyasm::Model contains UTF-8 metadata and a shared, immutable sound . Specify --name , --origin and --licence when analyzing a recording. The origin defaults to the input filenames. Conversion also accepts --origin and --licence . An empty license means the terms are unknown. Use the actual terms of the recordings. A model can contain the start of a recording, so check the source permissions before sharing it. Exchange bytes # The host opens and saves files. Outside the callback, use readModel(bytes, model) to validate a complete buffer. To serialize a successfully loaded model, supply an output vector. cpp Copy std :: vector < std :: byte > bytes ; const auto status = cyasm :: writeModel ( model . info , * model . sound , bytes ) ; Write the bytes only after Status::ok . By default, tables are packed only when the values can be reconstructed exactly. Pass {.rounded = true} as a fourth argument to allow rounding. Failed reads and writes leave the destination untouched. Diagnose a failed read # Format version 1 starts with a 24-byte header containing the signature, version, byte count and CRC-32. Use cyasm::readErrorText(status) for a readable explanation. Status What to check unsupported_format Confirm the signature. A .cysound needs conversion . incompatible_version Open the file with a reader for its version. Keep the original header intact. end_of_stream Read the entire file or obtain a complete copy. io_error Check the length and integrity of the transfer. invalid_argument The model data cannot be played. Rebuild it from the original notes. allocation_failed Free memory on the control side before loading again. Keep playing the current instrument until a replacement has been read successfully. Then choose how to switch models . std::vector<std::byte> bytes; const auto status = cyasm::writeModel(model.info, *model.sound, bytes);",
+      "headings": [
+        {
+          "id": "metadata",
+          "text": "Describe the source",
+          "level": 2
+        },
+        {
+          "id": "buffers",
+          "text": "Exchange bytes",
+          "level": 2
+        },
+        {
+          "id": "errors",
+          "text": "Diagnose a failed read",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "metadata",
+          "start": 22,
+          "end": 436
+        },
+        {
+          "anchor": "buffers",
+          "start": 454,
+          "end": 1006
+        },
+        {
+          "anchor": "errors",
+          "start": 1032,
+          "end": 1784
+        }
+      ],
+      "languages": [
+        "cpp"
+      ],
+      "code": "std::vector<std::byte> bytes;\nconst auto status = cyasm::writeModel(model.info, *model.sound, bytes);",
+      "assets": [],
+      "links": [
+        "#/en/compare/convert",
+        "#/en/controls/replace"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "first-note",
+      "title": "Make your first model",
+      "description": "Create an A at 440 Hz, transpose it by three semitones and compare two players.",
+      "section": "Getting started",
+      "order": 2,
+      "parent": "overview",
+      "revision": "1",
+      "locale": "en",
+      "html": "<p>This walkthrough runs in PowerShell from the CyASM source directory. Use an empty working location for the example files or choose fresh filenames. You can use your own isolated A4 in place of <code>reed.wav</code>.</p>\n<h2 id=\"python\">Prepare Python<a class=\"heading-anchor\" href=\"#/en/first-note/python\" aria-label=\"Link to Prepare Python\">#</a></h2><p>Use Python 3.10 or later. Installation in this environment includes NumPy. The last command lists <code>analyse</code>, <code>render</code>, <code>evaluate</code> and <code>convert</code>.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">python -m venv .venv</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">.venv\\Scripts\\python -m pip install -e python</span><span class=\"code-line\" id=\"L3\" data-line=\"3\">.venv\\Scripts\\python -m cyasm --help</span></code></pre></div><h2 id=\"recording\">Create the recording<a class=\"heading-anchor\" href=\"#/en/first-note/recording\" aria-label=\"Link to Create the recording\">#</a></h2><p>If you have no recording, <a href=\"#/en/integration/build\">build the example</a> first. Its 24 partials and a little breath noise produce a 1.6 second stereo note. Skip the first command if you have your own WAV.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\">build\\validation\\Release\\cyasm_play_note.exe reed.wav</span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\">.venv\\Scripts\\python -m cyasm analyse reed.wav --note 69 --name Reed --out reed.cyasm</span></code></pre></div><p>The final JSON line should contain <code>&quot;done&quot;: true</code> and one entry in <code>zones</code>. Check that <code>note</code> is 69 and <code>f0</code> is near 440 Hz. The model now lives in <code>reed.cyasm</code>.</p>\n<h2 id=\"listen\">Transpose and listen<a class=\"heading-anchor\" href=\"#/en/first-note/listen\" aria-label=\"Link to Transpose and listen\">#</a></h2><div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\">.venv\\Scripts\\python -m cyasm render reed.cyasm --note 72 --held 1 --seconds 2 --out c5.wav</span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\">.venv\\Scripts\\python -m cyasm evaluate reed.cyasm reed.wav</span></code></pre></div><p>Open <code>c5.wav</code>. You should hear a higher note, released after one second, in a two-second file. The second command <a href=\"#/en/compare/scores\">compares the original pitch</a> with the input recording. It does not evaluate the transposed WAV.</p>\n<h2 id=\"native\">Check the C++ player<a class=\"heading-anchor\" href=\"#/en/first-note/native\" aria-label=\"Link to Check the C++ player\">#</a></h2><p>With the example tools built, read the very same model and produce another WAV.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-4-L1\" data-line=\"1\">build\\validation\\Release\\cyasm_tool.exe check reed.cyasm</span><span class=\"code-line\" id=\"code-4-L2\" data-line=\"2\">build\\validation\\Release\\cyasm_tool.exe render reed.cyasm live.wav note=72 held=1 seconds=2</span></code></pre></div><p>Check that the tool reports one zone. Listen to <code>live.wav</code> alongside <code>c5.wav</code> at a comfortable level. Both should play MIDI 72. The two players can differ in noise and level.</p>\n",
+      "text": "This walkthrough runs in PowerShell from the CyASM source directory. Use an empty working location for the example files or choose fresh filenames. You can use your own isolated A4 in place of reed.wav . Prepare Python # Use Python 3.10 or later. Installation in this environment includes NumPy. The last command lists analyse , render , evaluate and convert . powershell Copy python -m venv .venv .venv\\Scripts\\python -m pip install -e python .venv\\Scripts\\python -m cyasm --help Create the recording # If you have no recording, build the example first. Its 24 partials and a little breath noise produce a 1.6 second stereo note. Skip the first command if you have your own WAV. powershell Copy build\\validation\\Release\\cyasm_play_note.exe reed.wav .venv\\Scripts\\python -m cyasm analyse reed.wav --note 69 --name Reed --out reed.cyasm The final JSON line should contain \"done\": true and one entry in zones . Check that note is 69 and f0 is near 440 Hz. The model now lives in reed.cyasm . Transpose and listen # powershell Copy .venv\\Scripts\\python -m cyasm render reed.cyasm --note 72 --held 1 --seconds 2 --out c5.wav .venv\\Scripts\\python -m cyasm evaluate reed.cyasm reed.wav Open c5.wav . You should hear a higher note, released after one second, in a two-second file. The second command compares the original pitch with the input recording. It does not evaluate the transposed WAV. Check the C++ player # With the example tools built, read the very same model and produce another WAV. powershell Copy build\\validation\\Release\\cyasm_tool.exe check reed.cyasm build\\validation\\Release\\cyasm_tool.exe render reed.cyasm live.wav note=72 held=1 seconds=2 Check that the tool reports one zone. Listen to live.wav alongside c5.wav at a comfortable level. Both should play MIDI 72. The two players can differ in noise and level. python -m venv .venv .venv\\Scripts\\python -m pip install -e python .venv\\Scripts\\python -m cyasm --help build\\validation\\Release\\cyasm_play_note.exe reed.wav .venv\\Scripts\\python -m cyasm analyse reed.wav --note 69 --name Reed --out reed.cyasm .venv\\Scripts\\python -m cyasm render reed.cyasm --note 72 --held 1 --seconds 2 --out c5.wav .venv\\Scripts\\python -m cyasm evaluate reed.cyasm reed.wav build\\validation\\Release\\cyasm_tool.exe check reed.cyasm build\\validation\\Release\\cyasm_tool.exe render reed.cyasm live.wav note=72 held=1 seconds=2",
+      "headings": [
+        {
+          "id": "python",
+          "text": "Prepare Python",
+          "level": 2
+        },
+        {
+          "id": "recording",
+          "text": "Create the recording",
+          "level": 2
+        },
+        {
+          "id": "listen",
+          "text": "Transpose and listen",
+          "level": 2
+        },
+        {
+          "id": "native",
+          "text": "Check the C++ player",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "code-2-L1",
+        "code-2-L2",
+        "code-3-L1",
+        "code-3-L2",
+        "code-4-L1",
+        "code-4-L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "python",
+          "start": 221,
+          "end": 480
+        },
+        {
+          "anchor": "recording",
+          "start": 504,
+          "end": 989
+        },
+        {
+          "anchor": "listen",
+          "start": 1013,
+          "end": 1387
+        },
+        {
+          "anchor": "native",
+          "start": 1411,
+          "end": 1826
+        }
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "code": "python -m venv .venv\n.venv\\Scripts\\python -m pip install -e python\n.venv\\Scripts\\python -m cyasm --help\nbuild\\validation\\Release\\cyasm_play_note.exe reed.wav\n.venv\\Scripts\\python -m cyasm analyse reed.wav --note 69 --name Reed --out reed.cyasm\n.venv\\Scripts\\python -m cyasm render reed.cyasm --note 72 --held 1 --seconds 2 --out c5.wav\n.venv\\Scripts\\python -m cyasm evaluate reed.cyasm reed.wav\nbuild\\validation\\Release\\cyasm_tool.exe check reed.cyasm\nbuild\\validation\\Release\\cyasm_tool.exe render reed.cyasm live.wav note=72 held=1 seconds=2",
+      "assets": [],
+      "links": [
+        "#/en/integration/build",
+        "#/en/compare/scores"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "integration",
+      "title": "Link CyASM with CMake",
+      "description": "Build the examples or link the static library to an existing C++20 target.",
+      "section": "C++",
+      "order": 5,
+      "revision": "1",
+      "locale": "en",
+      "html": "<p>CyASM needs CMake 3.24 or newer and CyDSP 0.7.x. The Windows x64 presets use Visual Studio 2022 and the C++ workload. The player runs without Python.</p>\n<p>Check the version in CyDSP’s <code>CMakeLists.txt</code> before building. Version 0.4.7 lacks <code>cydsp/synthesis/SoundModel.h</code>. With an older checkout, you can still <a href=\"#/en/analysis/takes\">analyze your own WAV files</a> and use the Python player.</p>\n<h2 id=\"build\">Build the example tools<a class=\"heading-anchor\" href=\"#/en/integration/build\" aria-label=\"Link to Build the example tools\">#</a></h2><p>Place the <code>CyASM</code> and <code>CyDSP</code> source directories side by side. <a href=\"#/en/first-note/python\">Prepare Python</a> to include analysis tests. Run these commands from <code>CyASM</code> with CMake on your PATH.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">cmake --preset validation</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">cmake --build --preset validation --parallel</span><span class=\"code-line\" id=\"L3\" data-line=\"3\">ctest --preset validation -j 6</span></code></pre></div><p>The Release executables are in <code>build\\validation\\Release</code>. Use <code>cyasm_play_note</code> to <a href=\"#/en/first-note/recording\">create a WAV</a>, then <code>cyasm_tool check</code> to inspect a model. The <code>windows-x64</code> preset builds the library without the examples or tests.</p>\n<h2 id=\"sources\">Add the sources to your application<a class=\"heading-anchor\" href=\"#/en/integration/sources\" aria-label=\"Link to Add the sources to your application\">#</a></h2><p>For an existing target called <code>my_app</code>, place the two libraries next to each other under the parent project. Add these lines after defining the target.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cmake</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-cmake\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\"><span class=\"token keyword\">add_subdirectory</span><span class=\"token punctuation\">(</span>CyASM<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\"><span class=\"token keyword\">target_link_libraries</span><span class=\"token punctuation\">(</span>my_app <span class=\"token namespace\">PRIVATE</span> <span class=\"token inserted class-name\">CyASM::CyASM</span><span class=\"token punctuation\">)</span></span></code></pre></div><p>Set <code>CYASM_CYDSP_SOURCE_DIR</code> to use a different location. If the parent already provides <code>CyDSP::CyDSP</code>, CyASM uses it directly. Supply a compatible 0.7.x build.</p>\n<h2 id=\"packages\">Use installed packages<a class=\"heading-anchor\" href=\"#/en/integration/packages\" aria-label=\"Link to Use installed packages\">#</a></h2><p>Install both libraries in prefixes visible to CMake. An empty <code>CYASM_CYDSP_SOURCE_DIR</code> selects an installed CyDSP when configuring CyASM itself. In the consuming application use</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cmake</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-cmake\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\"><span class=\"token keyword\">find_package</span><span class=\"token punctuation\">(</span>CyASM <span class=\"token number\">0.1.0</span> CONFIG REQUIRED<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\"><span class=\"token keyword\">target_link_libraries</span><span class=\"token punctuation\">(</span>my_app <span class=\"token namespace\">PRIVATE</span> <span class=\"token inserted class-name\">CyASM::CyASM</span><span class=\"token punctuation\">)</span></span></code></pre></div><p>Include <code>&lt;cyasm/CyASM.h&gt;</code> and <a href=\"#/en/playback/load\">load the bytes</a> from your host.</p>\n",
+      "text": "CyASM needs CMake 3.24 or newer and CyDSP 0.7.x. The Windows x64 presets use Visual Studio 2022 and the C++ workload. The player runs without Python. Check the version in CyDSP’s CMakeLists.txt before building. Version 0.4.7 lacks cydsp/synthesis/SoundModel.h . With an older checkout, you can still analyze your own WAV files and use the Python player. Build the example tools # Place the CyASM and CyDSP source directories side by side. Prepare Python to include analysis tests. Run these commands from CyASM with CMake on your PATH. powershell Copy cmake --preset validation cmake --build --preset validation --parallel ctest --preset validation -j 6 The Release executables are in build\\validation\\Release . Use cyasm_play_note to create a WAV , then cyasm_tool check to inspect a model. The windows-x64 preset builds the library without the examples or tests. Add the sources to your application # For an existing target called my_app , place the two libraries next to each other under the parent project. Add these lines after defining the target. cmake Copy add_subdirectory ( CyASM ) target_link_libraries ( my_app PRIVATE CyASM::CyASM ) Set CYASM_CYDSP_SOURCE_DIR to use a different location. If the parent already provides CyDSP::CyDSP , CyASM uses it directly. Supply a compatible 0.7.x build. Use installed packages # Install both libraries in prefixes visible to CMake. An empty CYASM_CYDSP_SOURCE_DIR selects an installed CyDSP when configuring CyASM itself. In the consuming application use cmake Copy find_package ( CyASM 0.1.0 CONFIG REQUIRED ) target_link_libraries ( my_app PRIVATE CyASM::CyASM ) Include <cyasm/CyASM.h> and load the bytes from your host. cmake --preset validation cmake --build --preset validation --parallel ctest --preset validation -j 6 add_subdirectory(CyASM) target_link_libraries(my_app PRIVATE CyASM::CyASM) find_package(CyASM 0.1.0 CONFIG REQUIRED) target_link_libraries(my_app PRIVATE CyASM::CyASM)",
+      "headings": [
+        {
+          "id": "build",
+          "text": "Build the example tools",
+          "level": 2
+        },
+        {
+          "id": "sources",
+          "text": "Add the sources to your application",
+          "level": 2
+        },
+        {
+          "id": "packages",
+          "text": "Use installed packages",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "code-2-L1",
+        "code-2-L2",
+        "code-3-L1",
+        "code-3-L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "build",
+          "start": 380,
+          "end": 864
+        },
+        {
+          "anchor": "sources",
+          "start": 903,
+          "end": 1304
+        },
+        {
+          "anchor": "packages",
+          "start": 1330,
+          "end": 1674
+        }
+      ],
+      "languages": [
+        "powershell",
+        "cmake"
+      ],
+      "code": "cmake --preset validation\ncmake --build --preset validation --parallel\nctest --preset validation -j 6\nadd_subdirectory(CyASM)\ntarget_link_libraries(my_app PRIVATE CyASM::CyASM)\nfind_package(CyASM 0.1.0 CONFIG REQUIRED)\ntarget_link_libraries(my_app PRIVATE CyASM::CyASM)",
+      "assets": [],
+      "links": [
+        "#/en/analysis/takes",
+        "#/en/first-note/python",
+        "#/en/first-note/recording",
+        "#/en/playback/load"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "overview",
+      "title": "From a recording to a playable instrument",
+      "description": "Choose a starting point for creating, listening to or playing a sound model.",
+      "section": "Getting started",
+      "order": 1,
+      "revision": "1",
+      "locale": "en",
+      "html": "<p>CyASM lets you record a few pitches and play the notes between them. The Python tool follows the partials, noise and attack of each note over time. The C++20 library plays the resulting <code>.cyasm</code> model in an audio application.</p>\n<figure class=\"diagram\"><svg role=\"img\" aria-label=\"WAV → Python · analyse → .cyasm → C++ · Instrument\" viewBox=\"0 0 220 332\" width=\"220\" height=\"332\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"4\" width=\"200\" height=\"56\" rx=\"10\"/><text x=\"110\" y=\"37\" text-anchor=\"middle\">WAV</text><path d=\"M110 63 v22 m-5 -6 5 6 5 -6\"/><rect x=\"10\" y=\"92\" width=\"200\" height=\"56\" rx=\"10\"/><text x=\"110\" y=\"125\" text-anchor=\"middle\">Python · analyse</text><path d=\"M110 151 v22 m-5 -6 5 6 5 -6\"/><rect x=\"10\" y=\"180\" width=\"200\" height=\"56\" rx=\"10\"/><text x=\"110\" y=\"213\" text-anchor=\"middle\">.cyasm</text><path d=\"M110 239 v22 m-5 -6 5 6 5 -6\"/><rect x=\"10\" y=\"268\" width=\"200\" height=\"56\" rx=\"10\"/><text x=\"110\" y=\"301\" text-anchor=\"middle\">C++ · Instrument</text></svg></figure><h2 id=\"start\">What do you have?<a class=\"heading-anchor\" href=\"#/en/overview/start\" aria-label=\"Link to What do you have?\">#</a></h2><table>\n<thead>\n<tr>\n<th>Starting point</th>\n<th>First task</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Just the source code</td>\n<td><a href=\"#/en/first-note/recording\">Make a test note and transpose it</a></td>\n</tr>\n<tr>\n<td>One or more recordings</td>\n<td><a href=\"#/en/analysis/takes\">Select notes and build a model</a></td>\n</tr>\n<tr>\n<td>A CyDaw <code>.cysound</code> file</td>\n<td><a href=\"#/en/compare/convert\">Convert a model</a></td>\n</tr>\n<tr>\n<td>A <code>.cyasm</code> file</td>\n<td><a href=\"#/en/compare/render\">Listen to a WAV</a> or <a href=\"#/en/playback/load\">connect an audio callback</a></td>\n</tr>\n</tbody></table>\n<h2 id=\"zones\">What changes when you play?<a class=\"heading-anchor\" href=\"#/en/overview/zones\" aria-label=\"Link to What changes when you play?\">#</a></h2><p>A <strong>zone</strong> describes a recorded pitch and velocity. At a pitch between zones, the player blends information from nearby zones. It can change pitch independently of the speed of the recorded envelope. A recorded vibrato also travels with the sound.</p>\n<p>Start with a few well-separated notes. Listen halfway between them, then record an extra note wherever the timbre changes abruptly. A bell or a tuned bar may need a recording for every pitch.</p>\n<p>The software uses the MIT license. Keep track of the recording rights separately when <a href=\"#/en/files/metadata\">saving or sharing a model</a>.</p>\n",
+      "text": "CyASM lets you record a few pitches and play the notes between them. The Python tool follows the partials, noise and attack of each note over time. The C++20 library plays the resulting .cyasm model in an audio application. WAV Python · analyse .cyasm C++ · Instrument What do you have? # Starting point First task Just the source code Make a test note and transpose it One or more recordings Select notes and build a model A CyDaw .cysound file Convert a model A .cyasm file Listen to a WAV or connect an audio callback What changes when you play? # A zone describes a recorded pitch and velocity. At a pitch between zones, the player blends information from nearby zones. It can change pitch independently of the speed of the recorded envelope. A recorded vibrato also travels with the sound. Start with a few well-separated notes. Listen halfway between them, then record an extra note wherever the timbre changes abruptly. A bell or a tuned bar may need a recording for every pitch. The software uses the MIT license. Keep track of the recording rights separately when saving or sharing a model .",
+      "headings": [
+        {
+          "id": "start",
+          "text": "What do you have?",
+          "level": 2
+        },
+        {
+          "id": "zones",
+          "text": "What changes when you play?",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "start",
+          "start": 289,
+          "end": 520
+        },
+        {
+          "anchor": "zones",
+          "start": 551,
+          "end": 1100
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/en/first-note/recording",
+        "#/en/analysis/takes",
+        "#/en/compare/convert",
+        "#/en/compare/render",
+        "#/en/playback/load",
+        "#/en/files/metadata"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "playback",
+      "title": "Play a note in an audio callback",
+      "description": "Prepare a persistent instrument, schedule events and release a note by ID.",
+      "section": "C++",
+      "order": 6,
+      "parent": "integration",
+      "revision": "1",
+      "locale": "en",
+      "html": "<h2 id=\"load\">Load before starting audio<a class=\"heading-anchor\" href=\"#/en/playback/load\" aria-label=\"Link to Load before starting audio\">#</a></h2><p>Create one <code>cyasm::Instrument</code> outside the callback. Let the host read a <code>.cyasm</code> file into memory. Pass those bytes and the actual sample rate to this function while both threads are idle.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"L1\" data-line=\"1\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;cyasm/CyASM.h></span></span></span><span class=\"code-line\" id=\"L2\" data-line=\"2\"> </span><span class=\"code-line\" id=\"L3\" data-line=\"3\">cyasm<span class=\"token double-colon punctuation\">::</span>Status <span class=\"token function\">load</span><span class=\"token punctuation\">(</span>cyasm<span class=\"token double-colon punctuation\">::</span>Instrument<span class=\"token operator\">&amp;</span> synth<span class=\"token punctuation\">,</span></span><span class=\"code-line\" id=\"L4\" data-line=\"4\">                   std<span class=\"token double-colon punctuation\">::</span>span<span class=\"token operator\">&lt;</span><span class=\"token keyword\">const</span> std<span class=\"token double-colon punctuation\">::</span>byte<span class=\"token operator\">></span> bytes<span class=\"token punctuation\">,</span> <span class=\"token keyword\">double</span> rate<span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span></span><span class=\"code-line\" id=\"L5\" data-line=\"5\">    cyasm<span class=\"token double-colon punctuation\">::</span>Model model<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L6\" data-line=\"6\">    <span class=\"token keyword\">auto</span> status <span class=\"token operator\">=</span> cyasm<span class=\"token double-colon punctuation\">::</span><span class=\"token function\">readModel</span><span class=\"token punctuation\">(</span>bytes<span class=\"token punctuation\">,</span> model<span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L7\" data-line=\"7\">    <span class=\"token keyword\">if</span> <span class=\"token punctuation\">(</span>status <span class=\"token operator\">!=</span> cyasm<span class=\"token double-colon punctuation\">::</span>Status<span class=\"token double-colon punctuation\">::</span>ok<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L8\" data-line=\"8\">        <span class=\"token keyword\">return</span> status<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L9\" data-line=\"9\">    status <span class=\"token operator\">=</span> synth<span class=\"token punctuation\">.</span><span class=\"token function\">prepare</span><span class=\"token punctuation\">(</span>rate<span class=\"token punctuation\">,</span> <span class=\"token punctuation\">{</span><span class=\"token punctuation\">.</span>voices <span class=\"token operator\">=</span> <span class=\"token number\">16</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L10\" data-line=\"10\">    <span class=\"token keyword\">if</span> <span class=\"token punctuation\">(</span>status <span class=\"token operator\">!=</span> cyasm<span class=\"token double-colon punctuation\">::</span>Status<span class=\"token double-colon punctuation\">::</span>ok<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L11\" data-line=\"11\">        <span class=\"token keyword\">return</span> status<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L12\" data-line=\"12\">    <span class=\"token keyword\">return</span> synth<span class=\"token punctuation\">.</span><span class=\"token function\">setModel</span><span class=\"token punctuation\">(</span>model<span class=\"token punctuation\">.</span>sound<span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L13\" data-line=\"13\"><span class=\"token punctuation\">}</span></span></code></pre></div><p>Only start playback after <code>Status::ok</code>. The instrument keeps the shared sound alive after the local model goes out of scope. Use <a href=\"#/en/files/errors\">the file status</a> to diagnose a failed read.</p>\n<h2 id=\"events\">Schedule within a block<a class=\"heading-anchor\" href=\"#/en/playback/events\" aria-label=\"Link to Schedule within a block\">#</a></h2><p>Here the host supplies two writable channels of 256 floats each. Send the attack once. At frame 128 the target pitch rises by one semitone. The ratio applies to note ID 7.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;array></span></span></span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;cyasm/CyASM.h></span></span></span><span class=\"code-line\" id=\"code-2-L3\" data-line=\"3\"> </span><span class=\"code-line\" id=\"code-2-L4\" data-line=\"4\">cyasm<span class=\"token double-colon punctuation\">::</span>Status <span class=\"token function\">firstBlock</span><span class=\"token punctuation\">(</span>cyasm<span class=\"token double-colon punctuation\">::</span>Instrument<span class=\"token operator\">&amp;</span> synth<span class=\"token punctuation\">,</span></span><span class=\"code-line\" id=\"code-2-L5\" data-line=\"5\">                         <span class=\"token keyword\">float</span><span class=\"token operator\">*</span> left<span class=\"token punctuation\">,</span> <span class=\"token keyword\">float</span><span class=\"token operator\">*</span> right<span class=\"token punctuation\">)</span> <span class=\"token keyword\">noexcept</span> <span class=\"token punctuation\">{</span></span><span class=\"code-line\" id=\"code-2-L6\" data-line=\"6\">    <span class=\"token keyword\">float</span><span class=\"token operator\">*</span> channels<span class=\"token punctuation\">[</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">{</span>left<span class=\"token punctuation\">,</span> right<span class=\"token punctuation\">}</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-2-L7\" data-line=\"7\">    <span class=\"token keyword\">const</span> std<span class=\"token double-colon punctuation\">::</span>array events<span class=\"token punctuation\">{</span></span><span class=\"code-line\" id=\"code-2-L8\" data-line=\"8\">        cyasm<span class=\"token double-colon punctuation\">::</span><span class=\"token class-name\">Event</span><span class=\"token double-colon punctuation\">::</span><span class=\"token function\">noteOn</span><span class=\"token punctuation\">(</span><span class=\"token number\">0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">7</span><span class=\"token punctuation\">,</span> <span class=\"token number\">69</span><span class=\"token punctuation\">,</span> <span class=\"token number\">0.8</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">,</span></span><span class=\"code-line\" id=\"code-2-L9\" data-line=\"9\">        cyasm<span class=\"token double-colon punctuation\">::</span><span class=\"token class-name\">Event</span><span class=\"token double-colon punctuation\">::</span><span class=\"token function\">pitch</span><span class=\"token punctuation\">(</span><span class=\"token number\">128</span><span class=\"token punctuation\">,</span> <span class=\"token number\">7</span><span class=\"token punctuation\">,</span> <span class=\"token number\">1.059463</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"code-2-L10\" data-line=\"10\">    <span class=\"token punctuation\">}</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-2-L11\" data-line=\"11\">    <span class=\"token keyword\">return</span> synth<span class=\"token punctuation\">.</span><span class=\"token function\">process</span><span class=\"token punctuation\">(</span>cyasm<span class=\"token double-colon punctuation\">::</span><span class=\"token generic-function\"><span class=\"token function\">AudioBlock</span><span class=\"token generic class-name\"><span class=\"token operator\">&lt;</span><span class=\"token keyword\">float</span><span class=\"token operator\">></span></span></span><span class=\"token punctuation\">(</span>channels<span class=\"token punctuation\">,</span> <span class=\"token number\">2</span><span class=\"token punctuation\">,</span> <span class=\"token number\">256</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">,</span> events<span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-2-L12\" data-line=\"12\"><span class=\"token punctuation\">}</span></span></code></pre></div><p>Call <code>process(block)</code> with no events for the next blocks. To release the note later, pass an array containing <code>cyasm::Event::noteOff(0, 7)</code> at the start of the chosen block.</p>\n<table>\n<thead>\n<tr>\n<th>Event</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>noteOn(frame, id, note, velocity)</code></td>\n<td>MIDI 0–127, including fractional pitches. Velocity runs from 0 to 1. Use distinct IDs for overlapping notes.</td>\n</tr>\n<tr>\n<td><code>pitch(frame, id, ratio)</code></td>\n<td>1 is the original pitch. The allowed range is 1/16 to 16.</td>\n</tr>\n<tr>\n<td><code>noteOff(frame, id)</code></td>\n<td>Release the note with that ID. A held pedal delays the release.</td>\n</tr>\n<tr>\n<td><code>pedal(frame, down)</code></td>\n<td>Set sustain for the instrument.</td>\n</tr>\n<tr>\n<td><code>EventType::allNotesOff</code></td>\n<td>Release all keys while respecting the pedal.</td>\n</tr>\n<tr>\n<td><code>EventType::allSoundOff</code></td>\n<td>Fade all sounds out quickly.</td>\n</tr>\n</tbody></table>\n<h2 id=\"blocks\">Keep the callback predictable<a class=\"heading-anchor\" href=\"#/en/playback/blocks\" aria-label=\"Link to Keep the callback predictable\">#</a></h2><p>Pass one or two planar channels, using <code>float</code> or <code>double</code>. CyASM overwrites the output. Mix it into the host separately. Offsets start at zero and must be smaller than the block length. Sort events by increasing offset, preserving the order of simultaneous events.</p>\n<p>An invalid event rejects the entire block without changing the state or output. Handle the returned status and silence the host buffer on failure. If the host changes block size, recalculate offsets relative to each block. Keep absolute event times unchanged.</p>\n",
+      "text": "Load before starting audio # Create one cyasm::Instrument outside the callback. Let the host read a .cyasm file into memory. Pass those bytes and the actual sample rate to this function while both threads are idle. cpp Copy # include <cyasm/CyASM.h> cyasm :: Status load ( cyasm :: Instrument & synth , std :: span < const std :: byte > bytes , double rate ) { cyasm :: Model model ; auto status = cyasm :: readModel ( bytes , model ) ; if ( status != cyasm :: Status :: ok ) return status ; status = synth . prepare ( rate , { . voices = 16 } ) ; if ( status != cyasm :: Status :: ok ) return status ; return synth . setModel ( model . sound ) ; } Only start playback after Status::ok . The instrument keeps the shared sound alive after the local model goes out of scope. Use the file status to diagnose a failed read. Schedule within a block # Here the host supplies two writable channels of 256 floats each. Send the attack once. At frame 128 the target pitch rises by one semitone. The ratio applies to note ID 7. cpp Copy # include <array> # include <cyasm/CyASM.h> cyasm :: Status firstBlock ( cyasm :: Instrument & synth , float * left , float * right ) noexcept { float * channels [ ] { left , right } ; const std :: array events { cyasm :: Event :: noteOn ( 0 , 7 , 69 , 0.8 ) , cyasm :: Event :: pitch ( 128 , 7 , 1.059463 ) } ; return synth . process ( cyasm :: AudioBlock < float > ( channels , 2 , 256 ) , events ) ; } Call process(block) with no events for the next blocks. To release the note later, pass an array containing cyasm::Event::noteOff(0, 7) at the start of the chosen block. Event Meaning noteOn(frame, id, note, velocity) MIDI 0–127, including fractional pitches. Velocity runs from 0 to 1. Use distinct IDs for overlapping notes. pitch(frame, id, ratio) 1 is the original pitch. The allowed range is 1/16 to 16. noteOff(frame, id) Release the note with that ID. A held pedal delays the release. pedal(frame, down) Set sustain for the instrument. EventType::allNotesOff Release all keys while respecting the pedal. EventType::allSoundOff Fade all sounds out quickly. Keep the callback predictable # Pass one or two planar channels, using float or double . CyASM overwrites the output. Mix it into the host separately. Offsets start at zero and must be smaller than the block length. Sort events by increasing offset, preserving the order of simultaneous events. An invalid event rejects the entire block without changing the state or output. Handle the returned status and silence the host buffer on failure. If the host changes block size, recalculate offsets relative to each block. Keep absolute event times unchanged. #include <cyasm/CyASM.h> cyasm::Status load(cyasm::Instrument& synth, std::span<const std::byte> bytes, double rate) { cyasm::Model model; auto status = cyasm::readModel(bytes, model); if (status != cyasm::Status::ok) return status; status = synth.prepare(rate, {.voices = 16}); if (status != cyasm::Status::ok) return status; return synth.setModel(model.sound); } #include <array> #include <cyasm/CyASM.h> cyasm::Status firstBlock(cyasm::Instrument& synth, float* left, float* right) noexcept { float* channels[]{left, right}; const std::array events{ cyasm::Event::noteOn(0, 7, 69, 0.8), cyasm::Event::pitch(128, 7, 1.059463) }; return synth.process(cyasm::AudioBlock<float>(channels, 2, 256), events); }",
+      "headings": [
+        {
+          "id": "load",
+          "text": "Load before starting audio",
+          "level": 2
+        },
+        {
+          "id": "events",
+          "text": "Schedule within a block",
+          "level": 2
+        },
+        {
+          "id": "blocks",
+          "text": "Keep the callback predictable",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "L13",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4",
+        "code-2-L5",
+        "code-2-L6",
+        "code-2-L7",
+        "code-2-L8",
+        "code-2-L9",
+        "code-2-L10",
+        "code-2-L11",
+        "code-2-L12"
+      ],
+      "searchSections": [
+        {
+          "anchor": "load",
+          "start": 29,
+          "end": 819
+        },
+        {
+          "anchor": "events",
+          "start": 846,
+          "end": 2094
+        },
+        {
+          "anchor": "blocks",
+          "start": 2127,
+          "end": 2649
+        }
+      ],
+      "languages": [
+        "cpp"
+      ],
+      "code": "#include <cyasm/CyASM.h>\n\ncyasm::Status load(cyasm::Instrument& synth,\n                   std::span<const std::byte> bytes, double rate) {\n    cyasm::Model model;\n    auto status = cyasm::readModel(bytes, model);\n    if (status != cyasm::Status::ok)\n        return status;\n    status = synth.prepare(rate, {.voices = 16});\n    if (status != cyasm::Status::ok)\n        return status;\n    return synth.setModel(model.sound);\n}\n#include <array>\n#include <cyasm/CyASM.h>\n\ncyasm::Status firstBlock(cyasm::Instrument& synth,\n                         float* left, float* right) noexcept {\n    float* channels[]{left, right};\n    const std::array events{\n        cyasm::Event::noteOn(0, 7, 69, 0.8),\n        cyasm::Event::pitch(128, 7, 1.059463)\n    };\n    return synth.process(cyasm::AudioBlock<float>(channels, 2, 256), events);\n}",
+      "assets": [],
+      "links": [
+        "#/en/files/errors"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "analysis",
+      "title": "Créer un modèle à partir de prises",
+      "description": "Choisir les prises, découper des notes successives et corriger une erreur d’octave ou de timbre.",
+      "section": "Python",
+      "order": 3,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"takes\">Choisir les prises<a class=\"heading-anchor\" href=\"#/fr/analysis/takes\" aria-label=\"Lien vers Choisir les prises\">#</a></h2><p>Enregistrez une seule note bien définie à la fois. Conservez l’attaque et le relâchement. Commencez par une note tous les trois ou quatre demi-tons et réservez une prise intermédiaire pour la comparaison. Cet exemple utilise trois WAV distincts.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">.venv\\Scripts\\python -m cyasm analyse a3.wav c4.wav e4.wav --name Reed --out trio.cyasm --split off</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">.venv\\Scripts\\python -m cyasm evaluate trio.cyasm a3.wav c4.wav e4.wav</span></code></pre></div><p>Gardez les prises dans le même ordre pour <code>evaluate</code>. Examinez le tableau <code>zones</code> avant d’ajouter des prises. Si une note est reconnue une octave trop bas, indiquez sa hauteur à l’analyse.</p>\n<h2 id=\"split\">Découper une prise longue<a class=\"heading-anchor\" href=\"#/fr/analysis/split\" aria-label=\"Lien vers Découper une prise longue\">#</a></h2><ul>\n<li><code>--split auto</code> cherche des notes distinctes dans les prises de plus de quatre secondes et découpe dès qu’il en détecte au moins deux.</li>\n<li><code>--split on</code> examine aussi les prises courtes. La sélection peut retenir jusqu’à trois nuances par hauteur. Consultez <code>notesFound</code> et le nombre de zones dans <code>splits</code>.</li>\n<li><code>--split off</code> conserve une zone par fichier. Utilisez-le si une longue résonance est prise pour une nouvelle note.</li>\n</ul>\n<p><code>--note 69</code> donne une indication de hauteur MIDI et <code>--velocity 0.8</code> fixe la vélocité. Chaque valeur s’applique à toutes les prises de la commande. Réservez une hauteur fixe aux fichiers d’une même note.</p>\n<h2 id=\"options\">Choisir le type de son<a class=\"heading-anchor\" href=\"#/fr/analysis/options\" aria-label=\"Lien vers Choisir le type de son\">#</a></h2><table>\n<thead>\n<tr>\n<th>Option</th>\n<th>Quand l’essayer</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>--partials inharmonic</code></td>\n<td>Les modes d’une cloche ou d’une lame s’écartent des multiples entiers de la fondamentale.</td>\n</tr>\n<tr>\n<td><code>--partials harmonic</code></td>\n<td>Une note tenue avec vibrato a été classée comme inharmonique.</td>\n</tr>\n<tr>\n<td><code>--kind string</code></td>\n<td>Essayez une corde physique pour une note pincée. Vérifiez la valeur renvoyée dans <code>kind</code>.</td>\n</tr>\n<tr>\n<td><code>--kind partials</code></td>\n<td>Conservez les partiels pour comparer leur rendu à celui de la corde.</td>\n</tr>\n<tr>\n<td><code>--loop on</code> ou <code>--loop off</code></td>\n<td>Écoutez une longue tenue ou conservez une extinction naturelle.</td>\n</tr>\n<tr>\n<td><code>--no-attack</code></td>\n<td>Comparez le début sans la composante d’attaque séparée.</td>\n</tr>\n<tr>\n<td><code>--jobs 1</code></td>\n<td>Limitez les analyses simultanées si les longues prises occupent trop de mémoire.</td>\n</tr>\n</tbody></table>\n<h2 id=\"extras\">Paquets facultatifs<a class=\"heading-anchor\" href=\"#/fr/analysis/extras\" aria-label=\"Lien vers Paquets facultatifs\">#</a></h2><p>Le lecteur WAV accepte les fichiers PCM à 8, 16, 24 ou 32 bits et les flottants à 32 ou 64 bits. Pour le FLAC ou l’AIFF, installez l’option <code>audio</code> avec <code>.venv\\Scripts\\python -m pip install -e &quot;python[audio]&quot;</code>.</p>\n<p>L’option <code>refine</code> demande PyTorch, dont le téléchargement peut être volumineux. Utilisez <code>--refine --device cpu</code> pour affiner les partiels. L’affinage traite une note à la fois et ignore les cordes physiques. <a href=\"#/fr/compare/scores\">Comparez le résultat</a> avant de remplacer le modèle précédent.</p>\n",
+      "text": "Choisir les prises # Enregistrez une seule note bien définie à la fois. Conservez l’attaque et le relâchement. Commencez par une note tous les trois ou quatre demi-tons et réservez une prise intermédiaire pour la comparaison. Cet exemple utilise trois WAV distincts. powershell Copier .venv\\Scripts\\python -m cyasm analyse a3.wav c4.wav e4.wav --name Reed --out trio.cyasm --split off .venv\\Scripts\\python -m cyasm evaluate trio.cyasm a3.wav c4.wav e4.wav Gardez les prises dans le même ordre pour evaluate . Examinez le tableau zones avant d’ajouter des prises. Si une note est reconnue une octave trop bas, indiquez sa hauteur à l’analyse. Découper une prise longue # --split auto cherche des notes distinctes dans les prises de plus de quatre secondes et découpe dès qu’il en détecte au moins deux. --split on examine aussi les prises courtes. La sélection peut retenir jusqu’à trois nuances par hauteur. Consultez notesFound et le nombre de zones dans splits . --split off conserve une zone par fichier. Utilisez-le si une longue résonance est prise pour une nouvelle note. --note 69 donne une indication de hauteur MIDI et --velocity 0.8 fixe la vélocité. Chaque valeur s’applique à toutes les prises de la commande. Réservez une hauteur fixe aux fichiers d’une même note. Choisir le type de son # Option Quand l’essayer --partials inharmonic Les modes d’une cloche ou d’une lame s’écartent des multiples entiers de la fondamentale. --partials harmonic Une note tenue avec vibrato a été classée comme inharmonique. --kind string Essayez une corde physique pour une note pincée. Vérifiez la valeur renvoyée dans kind . --kind partials Conservez les partiels pour comparer leur rendu à celui de la corde. --loop on ou --loop off Écoutez une longue tenue ou conservez une extinction naturelle. --no-attack Comparez le début sans la composante d’attaque séparée. --jobs 1 Limitez les analyses simultanées si les longues prises occupent trop de mémoire. Paquets facultatifs # Le lecteur WAV accepte les fichiers PCM à 8, 16, 24 ou 32 bits et les flottants à 32 ou 64 bits. Pour le FLAC ou l’AIFF, installez l’option audio avec .venv\\Scripts\\python -m pip install -e \"python[audio]\" . L’option refine demande PyTorch, dont le téléchargement peut être volumineux. Utilisez --refine --device cpu pour affiner les partiels. L’affinage traite une note à la fois et ignore les cordes physiques. Comparez le résultat avant de remplacer le modèle précédent. .venv\\Scripts\\python -m cyasm analyse a3.wav c4.wav e4.wav --name Reed --out trio.cyasm --split off .venv\\Scripts\\python -m cyasm evaluate trio.cyasm a3.wav c4.wav e4.wav",
+      "headings": [
+        {
+          "id": "takes",
+          "text": "Choisir les prises",
+          "level": 2
+        },
+        {
+          "id": "split",
+          "text": "Découper une prise longue",
+          "level": 2
+        },
+        {
+          "id": "options",
+          "text": "Choisir le type de son",
+          "level": 2
+        },
+        {
+          "id": "extras",
+          "text": "Paquets facultatifs",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "takes",
+          "start": 21,
+          "end": 641
+        },
+        {
+          "anchor": "split",
+          "start": 670,
+          "end": 1277
+        },
+        {
+          "anchor": "options",
+          "start": 1303,
+          "end": 1953
+        },
+        {
+          "anchor": "extras",
+          "start": 1976,
+          "end": 2449
+        }
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "code": ".venv\\Scripts\\python -m cyasm analyse a3.wav c4.wav e4.wav --name Reed --out trio.cyasm --split off\n.venv\\Scripts\\python -m cyasm evaluate trio.cyasm a3.wav c4.wav e4.wav",
+      "assets": [],
+      "links": [
+        "#/fr/compare/scores"
+      ],
+      "kind": "guide",
+      "revision": "2c49aec59dcd"
+    },
+    {
+      "id": "compare",
+      "title": "Écouter, mesurer et convertir",
+      "description": "Comparer une zone à sa prise ou essayer une hauteur écartée du modèle.",
+      "section": "Python",
+      "order": 4,
+      "parent": "analysis",
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"render\">Produire une note<a class=\"heading-anchor\" href=\"#/fr/compare/render\" aria-label=\"Lien vers Produire une note\">#</a></h2><p>La commande <code>render</code> écrit un WAV en virgule flottante à 48 kHz. Par défaut, le fichier dure deux secondes en stéréo. <code>--held</code> donne en secondes l’instant où la touche est relâchée. Prévoyez du temps après cet instant avec <code>--seconds</code>. Sélectionnez une zone par son indice à partir de zéro ou omettez <code>--zone</code> pour jouer l’instrument complet.</p>\n<p>Avec le <a href=\"#/fr/analysis/takes\">modèle à trois notes</a>, la première commande isole la deuxième zone. La seconde compare le modèle complet sur un ré, note MIDI 62, à une prise du même ré écartée de l’analyse.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">.venv\\Scripts\\python -m cyasm render trio.cyasm --zone 1 --mono --out zone.wav</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">.venv\\Scripts\\python -m cyasm evaluate trio.cyasm d4.wav --note 62 --velocity 0.8</span></code></pre></div><h2 id=\"scores\">Lire la comparaison<a class=\"heading-anchor\" href=\"#/fr/compare/scores\" aria-label=\"Lien vers Lire la comparaison\">#</a></h2><p>Sans <code>--note</code>, fournissez un fichier par zone dans l’ordre initial. Avec <code>--note</code>, chaque prise est comparée à cette hauteur. Choisissez une vélocité proche de la nuance enregistrée.</p>\n<table>\n<thead>\n<tr>\n<th>Champ JSON</th>\n<th>Interprétation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>levelDb</code></td>\n<td>Écart de niveau efficace. Une valeur positive indique un rendu plus fort. Visez zéro.</td>\n</tr>\n<tr>\n<td><code>bandErrorDb</code></td>\n<td>Écart moyen des niveaux par tiers d’octave audibles au fil du temps. Plus il est petit, plus le rendu est proche.</td>\n</tr>\n<tr>\n<td><code>spectralLoss</code></td>\n<td>Distance entre les spectres à plusieurs échelles de temps. Zéro indique une correspondance selon cette mesure.</td>\n</tr>\n<tr>\n<td><code>peakDb</code></td>\n<td>Niveau de crête du fichier produit. Gardez une marge avant de convertir en audio entier.</td>\n</tr>\n</tbody></table>\n<p>Écoutez séparément l’attaque, la tenue et le relâchement. Un clic bref ou deux vibratos qui battent l’un contre l’autre peuvent s’entendre même si l’écart moyen est faible.</p>\n<h2 id=\"convert\">Convertir des modèles CyDaw<a class=\"heading-anchor\" href=\"#/fr/compare/convert\" aria-label=\"Lien vers Convertir des modèles CyDaw\">#</a></h2><div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\">.venv\\Scripts\\python -m cyasm convert bell.cysound --out bell.cyasm</span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\">.venv\\Scripts\\python -m cyasm convert a.cysound b.cysound --out converted</span></code></pre></div><p>Pour une seule entrée, donnez directement le nom du fichier de sortie. Avec plusieurs entrées, <code>--out</code> désigne un dossier. Choisissez des noms de base distincts pour éviter d’écraser un résultat. La conversion lit les zones existantes sans réanalyser les prises. Renseignez <a href=\"#/fr/files/metadata\">l’origine et la licence</a> si vous les connaissez.</p>\n",
+      "text": "Produire une note # La commande render écrit un WAV en virgule flottante à 48 kHz. Par défaut, le fichier dure deux secondes en stéréo. --held donne en secondes l’instant où la touche est relâchée. Prévoyez du temps après cet instant avec --seconds . Sélectionnez une zone par son indice à partir de zéro ou omettez --zone pour jouer l’instrument complet. Avec le modèle à trois notes , la première commande isole la deuxième zone. La seconde compare le modèle complet sur un ré, note MIDI 62, à une prise du même ré écartée de l’analyse. powershell Copier .venv\\Scripts\\python -m cyasm render trio.cyasm --zone 1 --mono --out zone.wav .venv\\Scripts\\python -m cyasm evaluate trio.cyasm d4.wav --note 62 --velocity 0.8 Lire la comparaison # Sans --note , fournissez un fichier par zone dans l’ordre initial. Avec --note , chaque prise est comparée à cette hauteur. Choisissez une vélocité proche de la nuance enregistrée. Champ JSON Interprétation levelDb Écart de niveau efficace. Une valeur positive indique un rendu plus fort. Visez zéro. bandErrorDb Écart moyen des niveaux par tiers d’octave audibles au fil du temps. Plus il est petit, plus le rendu est proche. spectralLoss Distance entre les spectres à plusieurs échelles de temps. Zéro indique une correspondance selon cette mesure. peakDb Niveau de crête du fichier produit. Gardez une marge avant de convertir en audio entier. Écoutez séparément l’attaque, la tenue et le relâchement. Un clic bref ou deux vibratos qui battent l’un contre l’autre peuvent s’entendre même si l’écart moyen est faible. Convertir des modèles CyDaw # powershell Copier .venv\\Scripts\\python -m cyasm convert bell.cysound --out bell.cyasm .venv\\Scripts\\python -m cyasm convert a.cysound b.cysound --out converted Pour une seule entrée, donnez directement le nom du fichier de sortie. Avec plusieurs entrées, --out désigne un dossier. Choisissez des noms de base distincts pour éviter d’écraser un résultat. La conversion lit les zones existantes sans réanalyser les prises. Renseignez l’origine et la licence si vous les connaissez. .venv\\Scripts\\python -m cyasm render trio.cyasm --zone 1 --mono --out zone.wav .venv\\Scripts\\python -m cyasm evaluate trio.cyasm d4.wav --note 62 --velocity 0.8 .venv\\Scripts\\python -m cyasm convert bell.cysound --out bell.cyasm .venv\\Scripts\\python -m cyasm convert a.cysound b.cysound --out converted",
+      "headings": [
+        {
+          "id": "render",
+          "text": "Produire une note",
+          "level": 2
+        },
+        {
+          "id": "scores",
+          "text": "Lire la comparaison",
+          "level": 2
+        },
+        {
+          "id": "convert",
+          "text": "Convertir des modèles CyDaw",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "code-2-L1",
+        "code-2-L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "render",
+          "start": 20,
+          "end": 717
+        },
+        {
+          "anchor": "scores",
+          "start": 740,
+          "end": 1559
+        },
+        {
+          "anchor": "convert",
+          "start": 1590,
+          "end": 2069
+        }
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "code": ".venv\\Scripts\\python -m cyasm render trio.cyasm --zone 1 --mono --out zone.wav\n.venv\\Scripts\\python -m cyasm evaluate trio.cyasm d4.wav --note 62 --velocity 0.8\n.venv\\Scripts\\python -m cyasm convert bell.cysound --out bell.cyasm\n.venv\\Scripts\\python -m cyasm convert a.cysound b.cysound --out converted",
+      "assets": [],
+      "links": [
+        "#/fr/analysis/takes",
+        "#/fr/files/metadata"
+      ],
+      "kind": "guide",
+      "revision": "2ce1719c72bb"
+    },
+    {
+      "id": "controls",
+      "title": "Régler les voix et remplacer le modèle",
+      "description": "Répartir le travail entre les fils et choisir les notes qui adoptent un son modifié.",
+      "section": "C++",
+      "order": 7,
+      "parent": "integration",
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"settings\">Modifier le son<a class=\"heading-anchor\" href=\"#/fr/controls/settings\" aria-label=\"Lien vers Modifier le son\">#</a></h2><p>Sur le fil audio, copiez les derniers réglages et modifiez les champs utiles. Cet exemple relève la pente du spectre de 2 dB par octave par rapport au réglage neutre et réduit la part de bruit.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"L1\" data-line=\"1\"><span class=\"token keyword\">auto</span> next <span class=\"token operator\">=</span> synth<span class=\"token punctuation\">.</span><span class=\"token function\">settings</span><span class=\"token punctuation\">(</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L2\" data-line=\"2\">next<span class=\"token punctuation\">.</span>brightness <span class=\"token operator\">=</span> <span class=\"token number\">2.0f</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L3\" data-line=\"3\">next<span class=\"token punctuation\">.</span>noise <span class=\"token operator\">=</span> <span class=\"token number\">0.6f</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L4\" data-line=\"4\"><span class=\"token keyword\">const</span> <span class=\"token keyword\">auto</span> status <span class=\"token operator\">=</span> synth<span class=\"token punctuation\">.</span><span class=\"token function\">setSettings</span><span class=\"token punctuation\">(</span>next<span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span></code></pre></div><p>Vérifiez que le résultat vaut <code>Status::ok</code>. Les niveaux <code>harmonics</code>, <code>noise</code> et <code>attack</code> acceptent de 0 à 2. <code>brightness</code> accepte de −24 à +24 dB par octave. Réglez <code>pitchCurve</code> à zéro pour supprimer la courbe de hauteur enregistrée. <code>speed</code> règle la vitesse de lecture des trames entre 0,25 et 4 fois la vitesse initiale.</p>\n<p>Les réglages rejoignent leur cible en 50 ms environ. Une forte variation de niveau peut encore produire des paliers audibles. Essayez de plus petits changements et écoutez une note tenue.</p>\n<h2 id=\"limits\">Limiter le coût<a class=\"heading-anchor\" href=\"#/fr/controls/limits\" aria-label=\"Lien vers Limiter le coût\">#</a></h2><p>Préparez de 1 à 128 voix et de 1 à 1 024 partiels par note. Par défaut, ces valeurs sont de 16 et 96. Utilisez <code>setVoiceLimit</code> et <code>setPartialLimit</code> sur le fil audio pour réduire les limites dans les capacités préparées. Les notes remplacées s’éteignent en 5 ms. <code>activeNotes()</code> exclut ces fondus. <code>reset()</code> coupe immédiatement le son et relève la pédale.</p>\n<h2 id=\"replace\">Changer de modèle<a class=\"heading-anchor\" href=\"#/fr/controls/replace\" aria-label=\"Lien vers Changer de modèle\">#</a></h2><p>Appelez <code>setModel</code> et <code>collect</code> depuis un seul fil de contrôle. Le fil audio reçoit le changement au prochain appel de <code>process</code>.</p>\n<ul>\n<li><code>ModelChange::nextNotes</code> laisse les notes en cours sur leur son initial.</li>\n<li><code>ModelChange::heldNotes</code> applique la modification aux notes tenues si les zones correspondent encore en nombre, en hauteur et en vélocité. Sinon, elles se terminent sur l’ancien son.</li>\n</ul>\n<p><code>collect()</code> libère les modèles inutilisés et renvoie le nombre de modèles encore retenus, modèle courant compris. Si <code>setModel</code> renvoie <code>update_queue_full</code>, laissez avancer la lecture et réessayez plus tard sur le fil de contrôle. N’attendez jamais dans la fonction de traitement audio.</p>\n<p>Arrêtez les deux fils avant de déplacer, détruire ou préparer de nouveau l’instrument. Un nouvel appel de <code>prepare</code> garde le dernier modèle et réinitialise notes, réglages et limites.</p>\n",
+      "text": "Modifier le son # Sur le fil audio, copiez les derniers réglages et modifiez les champs utiles. Cet exemple relève la pente du spectre de 2 dB par octave par rapport au réglage neutre et réduit la part de bruit. cpp Copier auto next = synth . settings ( ) ; next . brightness = 2.0f ; next . noise = 0.6f ; const auto status = synth . setSettings ( next ) ; Vérifiez que le résultat vaut Status::ok . Les niveaux harmonics , noise et attack acceptent de 0 à 2. brightness accepte de −24 à +24 dB par octave. Réglez pitchCurve à zéro pour supprimer la courbe de hauteur enregistrée. speed règle la vitesse de lecture des trames entre 0,25 et 4 fois la vitesse initiale. Les réglages rejoignent leur cible en 50 ms environ. Une forte variation de niveau peut encore produire des paliers audibles. Essayez de plus petits changements et écoutez une note tenue. Limiter le coût # Préparez de 1 à 128 voix et de 1 à 1 024 partiels par note. Par défaut, ces valeurs sont de 16 et 96. Utilisez setVoiceLimit et setPartialLimit sur le fil audio pour réduire les limites dans les capacités préparées. Les notes remplacées s’éteignent en 5 ms. activeNotes() exclut ces fondus. reset() coupe immédiatement le son et relève la pédale. Changer de modèle # Appelez setModel et collect depuis un seul fil de contrôle. Le fil audio reçoit le changement au prochain appel de process . ModelChange::nextNotes laisse les notes en cours sur leur son initial. ModelChange::heldNotes applique la modification aux notes tenues si les zones correspondent encore en nombre, en hauteur et en vélocité. Sinon, elles se terminent sur l’ancien son. collect() libère les modèles inutilisés et renvoie le nombre de modèles encore retenus, modèle courant compris. Si setModel renvoie update_queue_full , laissez avancer la lecture et réessayez plus tard sur le fil de contrôle. N’attendez jamais dans la fonction de traitement audio. Arrêtez les deux fils avant de déplacer, détruire ou préparer de nouveau l’instrument. Un nouvel appel de prepare garde le dernier modèle et réinitialise notes, réglages et limites. auto next = synth.settings(); next.brightness = 2.0f; next.noise = 0.6f; const auto status = synth.setSettings(next);",
+      "headings": [
+        {
+          "id": "settings",
+          "text": "Modifier le son",
+          "level": 2
+        },
+        {
+          "id": "limits",
+          "text": "Limiter le coût",
+          "level": 2
+        },
+        {
+          "id": "replace",
+          "text": "Changer de modèle",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "searchSections": [
+        {
+          "anchor": "settings",
+          "start": 18,
+          "end": 856
+        },
+        {
+          "anchor": "limits",
+          "start": 875,
+          "end": 1221
+        },
+        {
+          "anchor": "replace",
+          "start": 1242,
+          "end": 2082
+        }
+      ],
+      "languages": [
+        "cpp"
+      ],
+      "code": "auto next = synth.settings();\nnext.brightness = 2.0f;\nnext.noise = 0.6f;\nconst auto status = synth.setSettings(next);",
+      "assets": [],
+      "links": [],
+      "kind": "guide",
+      "revision": "a21e38ed5ab8"
+    },
+    {
+      "id": "files",
+      "title": "Lire et écrire les fichiers .cyasm",
+      "description": "Conserver les crédits des prises et réagir à un refus sans perdre le modèle précédent.",
+      "section": "Référence",
+      "order": 8,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"metadata\">Décrire la source<a class=\"heading-anchor\" href=\"#/fr/files/metadata\" aria-label=\"Lien vers Décrire la source\">#</a></h2><p>Un <code>cyasm::Model</code> contient des métadonnées UTF-8 et un son <code>sound</code> partagé et immuable. Renseignez <code>--name</code>, <code>--origin</code> et <code>--licence</code> pendant l’analyse. Par défaut, l’origine reprend les noms des fichiers. La conversion accepte aussi <code>--origin</code> et <code>--licence</code>. Une licence vide indique que les conditions sont inconnues.</p>\n<p>Indiquez les conditions réelles des enregistrements. Un modèle peut contenir le début d’une prise. Vérifiez les autorisations de la source avant de le partager.</p>\n<h2 id=\"buffers\">Échanger les octets<a class=\"heading-anchor\" href=\"#/fr/files/buffers\" aria-label=\"Lien vers Échanger les octets\">#</a></h2><p>L’application ouvre et enregistre les fichiers. En dehors du traitement audio, utilisez <code>readModel(bytes, model)</code> pour valider un tampon complet. Pour écrire un modèle chargé avec succès, fournissez un vecteur de sortie.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">std<span class=\"token double-colon punctuation\">::</span>vector<span class=\"token operator\">&lt;</span>std<span class=\"token double-colon punctuation\">::</span>byte<span class=\"token operator\">></span> bytes<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L2\" data-line=\"2\"><span class=\"token keyword\">const</span> <span class=\"token keyword\">auto</span> status <span class=\"token operator\">=</span> cyasm<span class=\"token double-colon punctuation\">::</span><span class=\"token function\">writeModel</span><span class=\"token punctuation\">(</span>model<span class=\"token punctuation\">.</span>info<span class=\"token punctuation\">,</span> <span class=\"token operator\">*</span>model<span class=\"token punctuation\">.</span>sound<span class=\"token punctuation\">,</span> bytes<span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span></code></pre></div><p>Enregistrez les octets uniquement après <code>Status::ok</code>. Par défaut, les tables sont compactées uniquement lorsque les valeurs peuvent être reconstruites à l’identique. Passez <code>{.rounded = true}</code> en quatrième argument pour permettre un arrondi. Un échec de lecture ou d’écriture laisse la destination intacte.</p>\n<h2 id=\"errors\">Comprendre un refus<a class=\"heading-anchor\" href=\"#/fr/files/errors\" aria-label=\"Lien vers Comprendre un refus\">#</a></h2><p>La version 1 du format commence par un en-tête de 24 octets contenant la signature, la version, la taille et le CRC-32. Utilisez <code>cyasm::readErrorText(status)</code> pour obtenir une explication lisible.</p>\n<table>\n<thead>\n<tr>\n<th>Statut</th>\n<th>Vérification</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>unsupported_format</code></td>\n<td>Vérifiez la signature. Un <code>.cysound</code> demande une <a href=\"#/fr/compare/convert\">conversion</a>.</td>\n</tr>\n<tr>\n<td><code>incompatible_version</code></td>\n<td>Ouvrez le fichier avec un lecteur adapté à sa version. Conservez l’en-tête intact.</td>\n</tr>\n<tr>\n<td><code>end_of_stream</code></td>\n<td>Lisez le fichier entier ou récupérez une copie complète.</td>\n</tr>\n<tr>\n<td><code>io_error</code></td>\n<td>Vérifiez la longueur et l’intégrité du transfert.</td>\n</tr>\n<tr>\n<td><code>invalid_argument</code></td>\n<td>Les données ne peuvent pas être jouées. Recréez le modèle depuis les prises d’origine.</td>\n</tr>\n<tr>\n<td><code>allocation_failed</code></td>\n<td>Libérez de la mémoire côté contrôle avant de réessayer.</td>\n</tr>\n</tbody></table>\n<p>Gardez le son actuel jusqu’à la lecture réussie du modèle de remplacement. Choisissez ensuite <a href=\"#/fr/controls/replace\">comment changer de modèle</a>.</p>\n",
+      "text": "Décrire la source # Un cyasm::Model contient des métadonnées UTF-8 et un son sound partagé et immuable. Renseignez --name , --origin et --licence pendant l’analyse. Par défaut, l’origine reprend les noms des fichiers. La conversion accepte aussi --origin et --licence . Une licence vide indique que les conditions sont inconnues. Indiquez les conditions réelles des enregistrements. Un modèle peut contenir le début d’une prise. Vérifiez les autorisations de la source avant de le partager. Échanger les octets # L’application ouvre et enregistre les fichiers. En dehors du traitement audio, utilisez readModel(bytes, model) pour valider un tampon complet. Pour écrire un modèle chargé avec succès, fournissez un vecteur de sortie. cpp Copier std :: vector < std :: byte > bytes ; const auto status = cyasm :: writeModel ( model . info , * model . sound , bytes ) ; Enregistrez les octets uniquement après Status::ok . Par défaut, les tables sont compactées uniquement lorsque les valeurs peuvent être reconstruites à l’identique. Passez {.rounded = true} en quatrième argument pour permettre un arrondi. Un échec de lecture ou d’écriture laisse la destination intacte. Comprendre un refus # La version 1 du format commence par un en-tête de 24 octets contenant la signature, la version, la taille et le CRC-32. Utilisez cyasm::readErrorText(status) pour obtenir une explication lisible. Statut Vérification unsupported_format Vérifiez la signature. Un .cysound demande une conversion . incompatible_version Ouvrez le fichier avec un lecteur adapté à sa version. Conservez l’en-tête intact. end_of_stream Lisez le fichier entier ou récupérez une copie complète. io_error Vérifiez la longueur et l’intégrité du transfert. invalid_argument Les données ne peuvent pas être jouées. Recréez le modèle depuis les prises d’origine. allocation_failed Libérez de la mémoire côté contrôle avant de réessayer. Gardez le son actuel jusqu’à la lecture réussie du modèle de remplacement. Choisissez ensuite comment changer de modèle . std::vector<std::byte> bytes; const auto status = cyasm::writeModel(model.info, *model.sound, bytes);",
+      "headings": [
+        {
+          "id": "metadata",
+          "text": "Décrire la source",
+          "level": 2
+        },
+        {
+          "id": "buffers",
+          "text": "Échanger les octets",
+          "level": 2
+        },
+        {
+          "id": "errors",
+          "text": "Comprendre un refus",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "metadata",
+          "start": 20,
+          "end": 490
+        },
+        {
+          "anchor": "buffers",
+          "start": 513,
+          "end": 1169
+        },
+        {
+          "anchor": "errors",
+          "start": 1192,
+          "end": 2020
+        }
+      ],
+      "languages": [
+        "cpp"
+      ],
+      "code": "std::vector<std::byte> bytes;\nconst auto status = cyasm::writeModel(model.info, *model.sound, bytes);",
+      "assets": [],
+      "links": [
+        "#/fr/compare/convert",
+        "#/fr/controls/replace"
+      ],
+      "kind": "guide",
+      "revision": "d81a5a5ff0d1"
+    },
+    {
+      "id": "first-note",
+      "title": "Créer un premier modèle",
+      "description": "Produire un la à 440 Hz, le transposer de trois demi-tons et comparer deux lecteurs.",
+      "section": "Premiers pas",
+      "order": 2,
+      "parent": "overview",
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<p>Ouvrez PowerShell à la racine des sources de CyASM. Vérifiez que les noms des fichiers d’exemple sont libres ou choisissez d’autres noms. Vous pouvez remplacer <code>reed.wav</code> par votre propre enregistrement d’un la isolé à 440 Hz.</p>\n<h2 id=\"python\">Préparer Python<a class=\"heading-anchor\" href=\"#/fr/first-note/python\" aria-label=\"Lien vers Préparer Python\">#</a></h2><p>Utilisez Python 3.10 ou plus récent. L’installation dans cet environnement inclut NumPy. La dernière commande affiche <code>analyse</code>, <code>render</code>, <code>evaluate</code> et <code>convert</code>.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">python -m venv .venv</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">.venv\\Scripts\\python -m pip install -e python</span><span class=\"code-line\" id=\"L3\" data-line=\"3\">.venv\\Scripts\\python -m cyasm --help</span></code></pre></div><h2 id=\"recording\">Produire l’enregistrement<a class=\"heading-anchor\" href=\"#/fr/first-note/recording\" aria-label=\"Lien vers Produire l’enregistrement\">#</a></h2><p>Sans enregistrement, commencez par <a href=\"#/fr/integration/build\">compiler l’exemple</a>. Ses 24 partiels et un peu de souffle produisent une note stéréo de 1,6 seconde. Sautez la première commande si vous utilisez votre propre WAV.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\">build\\validation\\Release\\cyasm_play_note.exe reed.wav</span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\">.venv\\Scripts\\python -m cyasm analyse reed.wav --note 69 --name Reed --out reed.cyasm</span></code></pre></div><p>La dernière ligne JSON doit contenir <code>&quot;done&quot;: true</code> et une entrée dans <code>zones</code>. Vérifiez que <code>note</code> vaut 69 et que <code>f0</code> est proche de 440 Hz. Le modèle se trouve dans <code>reed.cyasm</code>.</p>\n<h2 id=\"listen\">Transposer et écouter<a class=\"heading-anchor\" href=\"#/fr/first-note/listen\" aria-label=\"Lien vers Transposer et écouter\">#</a></h2><div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\">.venv\\Scripts\\python -m cyasm render reed.cyasm --note 72 --held 1 --seconds 2 --out c5.wav</span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\">.venv\\Scripts\\python -m cyasm evaluate reed.cyasm reed.wav</span></code></pre></div><p>Ouvrez <code>c5.wav</code>. Vous devriez entendre une note plus aiguë, relâchée après une seconde, dans un fichier de deux secondes. La seconde commande <a href=\"#/fr/compare/scores\">compare le modèle à la hauteur d’origine</a> avec l’enregistrement initial. Le WAV transposé reste en dehors de cette comparaison.</p>\n<h2 id=\"native\">Vérifier le lecteur C++<a class=\"heading-anchor\" href=\"#/fr/first-note/native\" aria-label=\"Lien vers Vérifier le lecteur C++\">#</a></h2><p>Une fois les outils compilés, ouvrez le même modèle et produisez un second WAV.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-4-L1\" data-line=\"1\">build\\validation\\Release\\cyasm_tool.exe check reed.cyasm</span><span class=\"code-line\" id=\"code-4-L2\" data-line=\"2\">build\\validation\\Release\\cyasm_tool.exe render reed.cyasm live.wav note=72 held=1 seconds=2</span></code></pre></div><p>Vérifiez que l’outil indique une zone. Écoutez <code>live.wav</code> et <code>c5.wav</code> à volume modéré. Les deux doivent jouer la note MIDI 72. Le bruit et le niveau peuvent différer d’un lecteur à l’autre.</p>\n",
+      "text": "Ouvrez PowerShell à la racine des sources de CyASM. Vérifiez que les noms des fichiers d’exemple sont libres ou choisissez d’autres noms. Vous pouvez remplacer reed.wav par votre propre enregistrement d’un la isolé à 440 Hz. Préparer Python # Utilisez Python 3.10 ou plus récent. L’installation dans cet environnement inclut NumPy. La dernière commande affiche analyse , render , evaluate et convert . powershell Copier python -m venv .venv .venv\\Scripts\\python -m pip install -e python .venv\\Scripts\\python -m cyasm --help Produire l’enregistrement # Sans enregistrement, commencez par compiler l’exemple . Ses 24 partiels et un peu de souffle produisent une note stéréo de 1,6 seconde. Sautez la première commande si vous utilisez votre propre WAV. powershell Copier build\\validation\\Release\\cyasm_play_note.exe reed.wav .venv\\Scripts\\python -m cyasm analyse reed.wav --note 69 --name Reed --out reed.cyasm La dernière ligne JSON doit contenir \"done\": true et une entrée dans zones . Vérifiez que note vaut 69 et que f0 est proche de 440 Hz. Le modèle se trouve dans reed.cyasm . Transposer et écouter # powershell Copier .venv\\Scripts\\python -m cyasm render reed.cyasm --note 72 --held 1 --seconds 2 --out c5.wav .venv\\Scripts\\python -m cyasm evaluate reed.cyasm reed.wav Ouvrez c5.wav . Vous devriez entendre une note plus aiguë, relâchée après une seconde, dans un fichier de deux secondes. La seconde commande compare le modèle à la hauteur d’origine avec l’enregistrement initial. Le WAV transposé reste en dehors de cette comparaison. Vérifier le lecteur C++ # Une fois les outils compilés, ouvrez le même modèle et produisez un second WAV. powershell Copier build\\validation\\Release\\cyasm_tool.exe check reed.cyasm build\\validation\\Release\\cyasm_tool.exe render reed.cyasm live.wav note=72 held=1 seconds=2 Vérifiez que l’outil indique une zone. Écoutez live.wav et c5.wav à volume modéré. Les deux doivent jouer la note MIDI 72. Le bruit et le niveau peuvent différer d’un lecteur à l’autre. python -m venv .venv .venv\\Scripts\\python -m pip install -e python .venv\\Scripts\\python -m cyasm --help build\\validation\\Release\\cyasm_play_note.exe reed.wav .venv\\Scripts\\python -m cyasm analyse reed.wav --note 69 --name Reed --out reed.cyasm .venv\\Scripts\\python -m cyasm render reed.cyasm --note 72 --held 1 --seconds 2 --out c5.wav .venv\\Scripts\\python -m cyasm evaluate reed.cyasm reed.wav build\\validation\\Release\\cyasm_tool.exe check reed.cyasm build\\validation\\Release\\cyasm_tool.exe render reed.cyasm live.wav note=72 held=1 seconds=2",
+      "headings": [
+        {
+          "id": "python",
+          "text": "Préparer Python",
+          "level": 2
+        },
+        {
+          "id": "recording",
+          "text": "Produire l’enregistrement",
+          "level": 2
+        },
+        {
+          "id": "listen",
+          "text": "Transposer et écouter",
+          "level": 2
+        },
+        {
+          "id": "native",
+          "text": "Vérifier le lecteur C++",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "code-2-L1",
+        "code-2-L2",
+        "code-3-L1",
+        "code-3-L2",
+        "code-4-L1",
+        "code-4-L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "python",
+          "start": 243,
+          "end": 523
+        },
+        {
+          "anchor": "recording",
+          "start": 552,
+          "end": 1081
+        },
+        {
+          "anchor": "listen",
+          "start": 1106,
+          "end": 1542
+        },
+        {
+          "anchor": "native",
+          "start": 1569,
+          "end": 2001
+        }
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "code": "python -m venv .venv\n.venv\\Scripts\\python -m pip install -e python\n.venv\\Scripts\\python -m cyasm --help\nbuild\\validation\\Release\\cyasm_play_note.exe reed.wav\n.venv\\Scripts\\python -m cyasm analyse reed.wav --note 69 --name Reed --out reed.cyasm\n.venv\\Scripts\\python -m cyasm render reed.cyasm --note 72 --held 1 --seconds 2 --out c5.wav\n.venv\\Scripts\\python -m cyasm evaluate reed.cyasm reed.wav\nbuild\\validation\\Release\\cyasm_tool.exe check reed.cyasm\nbuild\\validation\\Release\\cyasm_tool.exe render reed.cyasm live.wav note=72 held=1 seconds=2",
+      "assets": [],
+      "links": [
+        "#/fr/integration/build",
+        "#/fr/compare/scores"
+      ],
+      "kind": "guide",
+      "revision": "49f992190319"
+    },
+    {
+      "id": "integration",
+      "title": "Intégrer CyASM avec CMake",
+      "description": "Compiler les exemples ou lier la bibliothèque statique à une cible C++20 existante.",
+      "section": "C++",
+      "order": 5,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<p>CyASM demande CMake 3.24 ou plus récent et CyDSP 0.7.x. Les préréglages Windows x64 utilisent Visual Studio 2022 avec les outils C++. Le lecteur fonctionne sans Python.</p>\n<p>Vérifiez la version dans le <code>CMakeLists.txt</code> de CyDSP avant de compiler. La version 0.4.7 ne fournit pas <code>cydsp/synthesis/SoundModel.h</code>. Avec une ancienne copie, vous pouvez toujours <a href=\"#/fr/analysis/takes\">analyser vos propres WAV</a> et utiliser le lecteur Python.</p>\n<h2 id=\"build\">Compiler les outils d’exemple<a class=\"heading-anchor\" href=\"#/fr/integration/build\" aria-label=\"Lien vers Compiler les outils d’exemple\">#</a></h2><p>Placez les dossiers sources <code>CyASM</code> et <code>CyDSP</code> côte à côte. <a href=\"#/fr/first-note/python\">Préparez Python</a> pour inclure les tests d’analyse. Lancez ces commandes depuis <code>CyASM</code> avec CMake accessible dans le PATH.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">cmake --preset validation</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">cmake --build --preset validation --parallel</span><span class=\"code-line\" id=\"L3\" data-line=\"3\">ctest --preset validation -j 6</span></code></pre></div><p>Les exécutables Release se trouvent dans <code>build\\validation\\Release</code>. Utilisez <code>cyasm_play_note</code> pour <a href=\"#/fr/first-note/recording\">produire un WAV</a>, puis <code>cyasm_tool check</code> pour examiner un modèle. Le préréglage <code>windows-x64</code> compile la bibliothèque seule, sans exemples ni tests.</p>\n<h2 id=\"sources\">Ajouter les sources à une application<a class=\"heading-anchor\" href=\"#/fr/integration/sources\" aria-label=\"Lien vers Ajouter les sources à une application\">#</a></h2><p>Pour une cible existante nommée <code>my_app</code>, placez les deux bibliothèques côte à côte dans le projet parent. Ajoutez ces lignes après la définition de la cible.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cmake</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-cmake\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\"><span class=\"token keyword\">add_subdirectory</span><span class=\"token punctuation\">(</span>CyASM<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\"><span class=\"token keyword\">target_link_libraries</span><span class=\"token punctuation\">(</span>my_app <span class=\"token namespace\">PRIVATE</span> <span class=\"token inserted class-name\">CyASM::CyASM</span><span class=\"token punctuation\">)</span></span></code></pre></div><p>Indiquez un autre emplacement avec <code>CYASM_CYDSP_SOURCE_DIR</code>. Si le projet parent fournit déjà <code>CyDSP::CyDSP</code>, CyASM l’utilise directement. Fournissez une version 0.7.x compatible.</p>\n<h2 id=\"packages\">Utiliser les paquets installés<a class=\"heading-anchor\" href=\"#/fr/integration/packages\" aria-label=\"Lien vers Utiliser les paquets installés\">#</a></h2><p>Installez les deux bibliothèques dans des préfixes visibles par CMake. Une valeur vide de <code>CYASM_CYDSP_SOURCE_DIR</code> sélectionne un CyDSP installé à la configuration de CyASM. Dans l’application qui utilise la bibliothèque, écrivez</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cmake</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-cmake\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\"><span class=\"token keyword\">find_package</span><span class=\"token punctuation\">(</span>CyASM <span class=\"token number\">0.1.0</span> CONFIG REQUIRED<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\"><span class=\"token keyword\">target_link_libraries</span><span class=\"token punctuation\">(</span>my_app <span class=\"token namespace\">PRIVATE</span> <span class=\"token inserted class-name\">CyASM::CyASM</span><span class=\"token punctuation\">)</span></span></code></pre></div><p>Incluez <code>&lt;cyasm/CyASM.h&gt;</code> et <a href=\"#/fr/playback/load\">chargez les octets</a> depuis l’application.</p>\n",
+      "text": "CyASM demande CMake 3.24 ou plus récent et CyDSP 0.7.x. Les préréglages Windows x64 utilisent Visual Studio 2022 avec les outils C++. Le lecteur fonctionne sans Python. Vérifiez la version dans le CMakeLists.txt de CyDSP avant de compiler. La version 0.4.7 ne fournit pas cydsp/synthesis/SoundModel.h . Avec une ancienne copie, vous pouvez toujours analyser vos propres WAV et utiliser le lecteur Python. Compiler les outils d’exemple # Placez les dossiers sources CyASM et CyDSP côte à côte. Préparez Python pour inclure les tests d’analyse. Lancez ces commandes depuis CyASM avec CMake accessible dans le PATH. powershell Copier cmake --preset validation cmake --build --preset validation --parallel ctest --preset validation -j 6 Les exécutables Release se trouvent dans build\\validation\\Release . Utilisez cyasm_play_note pour produire un WAV , puis cyasm_tool check pour examiner un modèle. Le préréglage windows-x64 compile la bibliothèque seule, sans exemples ni tests. Ajouter les sources à une application # Pour une cible existante nommée my_app , placez les deux bibliothèques côte à côte dans le projet parent. Ajoutez ces lignes après la définition de la cible. cmake Copier add_subdirectory ( CyASM ) target_link_libraries ( my_app PRIVATE CyASM::CyASM ) Indiquez un autre emplacement avec CYASM_CYDSP_SOURCE_DIR . Si le projet parent fournit déjà CyDSP::CyDSP , CyASM l’utilise directement. Fournissez une version 0.7.x compatible. Utiliser les paquets installés # Installez les deux bibliothèques dans des préfixes visibles par CMake. Une valeur vide de CYASM_CYDSP_SOURCE_DIR sélectionne un CyDSP installé à la configuration de CyASM. Dans l’application qui utilise la bibliothèque, écrivez cmake Copier find_package ( CyASM 0.1.0 CONFIG REQUIRED ) target_link_libraries ( my_app PRIVATE CyASM::CyASM ) Incluez <cyasm/CyASM.h> et chargez les octets depuis l’application. cmake --preset validation cmake --build --preset validation --parallel ctest --preset validation -j 6 add_subdirectory(CyASM) target_link_libraries(my_app PRIVATE CyASM::CyASM) find_package(CyASM 0.1.0 CONFIG REQUIRED) target_link_libraries(my_app PRIVATE CyASM::CyASM)",
+      "headings": [
+        {
+          "id": "build",
+          "text": "Compiler les outils d’exemple",
+          "level": 2
+        },
+        {
+          "id": "sources",
+          "text": "Ajouter les sources à une application",
+          "level": 2
+        },
+        {
+          "id": "packages",
+          "text": "Utiliser les paquets installés",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "code-2-L1",
+        "code-2-L2",
+        "code-3-L1",
+        "code-3-L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "build",
+          "start": 437,
+          "end": 976
+        },
+        {
+          "anchor": "sources",
+          "start": 1017,
+          "end": 1446
+        },
+        {
+          "anchor": "packages",
+          "start": 1480,
+          "end": 1887
+        }
+      ],
+      "languages": [
+        "powershell",
+        "cmake"
+      ],
+      "code": "cmake --preset validation\ncmake --build --preset validation --parallel\nctest --preset validation -j 6\nadd_subdirectory(CyASM)\ntarget_link_libraries(my_app PRIVATE CyASM::CyASM)\nfind_package(CyASM 0.1.0 CONFIG REQUIRED)\ntarget_link_libraries(my_app PRIVATE CyASM::CyASM)",
+      "assets": [],
+      "links": [
+        "#/fr/analysis/takes",
+        "#/fr/first-note/python",
+        "#/fr/first-note/recording",
+        "#/fr/playback/load"
+      ],
+      "kind": "guide",
+      "revision": "bdbc75aa2b44"
+    },
+    {
+      "id": "overview",
+      "title": "De l’enregistrement à l’instrument",
+      "description": "Choisir un point de départ pour créer, écouter ou jouer un modèle sonore.",
+      "section": "Premiers pas",
+      "order": 1,
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<p>CyASM permet d’enregistrer quelques hauteurs et de jouer les notes intermédiaires. L’outil Python suit l’évolution des partiels, du bruit et de l’attaque de chaque note. La bibliothèque C++20 joue ensuite le modèle <code>.cyasm</code> dans une application audio.</p>\n<figure class=\"diagram\"><svg role=\"img\" aria-label=\"WAV → Python · analyse → .cyasm → C++ · Instrument\" viewBox=\"0 0 220 332\" width=\"220\" height=\"332\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"4\" width=\"200\" height=\"56\" rx=\"10\"/><text x=\"110\" y=\"37\" text-anchor=\"middle\">WAV</text><path d=\"M110 63 v22 m-5 -6 5 6 5 -6\"/><rect x=\"10\" y=\"92\" width=\"200\" height=\"56\" rx=\"10\"/><text x=\"110\" y=\"125\" text-anchor=\"middle\">Python · analyse</text><path d=\"M110 151 v22 m-5 -6 5 6 5 -6\"/><rect x=\"10\" y=\"180\" width=\"200\" height=\"56\" rx=\"10\"/><text x=\"110\" y=\"213\" text-anchor=\"middle\">.cyasm</text><path d=\"M110 239 v22 m-5 -6 5 6 5 -6\"/><rect x=\"10\" y=\"268\" width=\"200\" height=\"56\" rx=\"10\"/><text x=\"110\" y=\"301\" text-anchor=\"middle\">C++ · Instrument</text></svg></figure><h2 id=\"start\">Par où commencer ?<a class=\"heading-anchor\" href=\"#/fr/overview/start\" aria-label=\"Lien vers Par où commencer ?\">#</a></h2><table>\n<thead>\n<tr>\n<th>Ce que vous avez</th>\n<th>Première étape</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Le code source seul</td>\n<td><a href=\"#/fr/first-note/recording\">Fabriquer une note et la transposer</a></td>\n</tr>\n<tr>\n<td>Un ou plusieurs enregistrements</td>\n<td><a href=\"#/fr/analysis/takes\">Choisir les prises et créer un modèle</a></td>\n</tr>\n<tr>\n<td>Un fichier <code>.cysound</code> de CyDaw</td>\n<td><a href=\"#/fr/compare/convert\">Convertir un modèle</a></td>\n</tr>\n<tr>\n<td>Un fichier <code>.cyasm</code></td>\n<td><a href=\"#/fr/compare/render\">Écouter un WAV</a> ou <a href=\"#/fr/playback/load\">intégrer le traitement audio</a></td>\n</tr>\n</tbody></table>\n<h2 id=\"zones\">Que se passe-t-il quand on joue ?<a class=\"heading-anchor\" href=\"#/fr/overview/zones\" aria-label=\"Lien vers Que se passe-t-il quand on joue ?\">#</a></h2><p>Une <strong>zone</strong> décrit une hauteur et une vélocité enregistrées. Pour jouer une note intermédiaire, le lecteur combine les informations des zones voisines. Il peut changer la hauteur indépendamment de la vitesse de lecture de l’enveloppe. Le son conserve aussi le vibrato de l’enregistrement.</p>\n<p>Commencez par quelques notes espacées. Écoutez à mi-chemin entre elles et ajoutez une prise là où le timbre change brusquement. Pour une cloche ou une lame accordée, il faudra parfois enregistrer chaque note.</p>\n<p>Le logiciel est sous licence MIT. Gardez une trace des droits sur les enregistrements lorsque vous <a href=\"#/fr/files/metadata\">enregistrez ou partagez un modèle</a>.</p>\n",
+      "text": "CyASM permet d’enregistrer quelques hauteurs et de jouer les notes intermédiaires. L’outil Python suit l’évolution des partiels, du bruit et de l’attaque de chaque note. La bibliothèque C++20 joue ensuite le modèle .cyasm dans une application audio. WAV Python · analyse .cyasm C++ · Instrument Par où commencer ? # Ce que vous avez Première étape Le code source seul Fabriquer une note et la transposer Un ou plusieurs enregistrements Choisir les prises et créer un modèle Un fichier .cysound de CyDaw Convertir un modèle Un fichier .cyasm Écouter un WAV ou intégrer le traitement audio Que se passe-t-il quand on joue ? # Une zone décrit une hauteur et une vélocité enregistrées. Pour jouer une note intermédiaire, le lecteur combine les informations des zones voisines. Il peut changer la hauteur indépendamment de la vitesse de lecture de l’enveloppe. Le son conserve aussi le vibrato de l’enregistrement. Commencez par quelques notes espacées. Écoutez à mi-chemin entre elles et ajoutez une prise là où le timbre change brusquement. Pour une cloche ou une lame accordée, il faudra parfois enregistrer chaque note. Le logiciel est sous licence MIT. Gardez une trace des droits sur les enregistrements lorsque vous enregistrez ou partagez un modèle .",
+      "headings": [
+        {
+          "id": "start",
+          "text": "Par où commencer ?",
+          "level": 2
+        },
+        {
+          "id": "zones",
+          "text": "Que se passe-t-il quand on joue ?",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "start",
+          "start": 316,
+          "end": 587
+        },
+        {
+          "anchor": "zones",
+          "start": 624,
+          "end": 1253
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/fr/first-note/recording",
+        "#/fr/analysis/takes",
+        "#/fr/compare/convert",
+        "#/fr/compare/render",
+        "#/fr/playback/load",
+        "#/fr/files/metadata"
+      ],
+      "kind": "guide",
+      "revision": "18100a9a2754"
+    },
+    {
+      "id": "playback",
+      "title": "Jouer une note sur le fil audio",
+      "description": "Préparer un instrument persistant, placer les événements et relâcher une note par son identifiant.",
+      "section": "C++",
+      "order": 6,
+      "parent": "integration",
+      "sourceRevision": "1",
+      "locale": "fr",
+      "html": "<h2 id=\"load\">Charger avant de démarrer le son<a class=\"heading-anchor\" href=\"#/fr/playback/load\" aria-label=\"Lien vers Charger avant de démarrer le son\">#</a></h2><p>Créez un <code>cyasm::Instrument</code> en dehors de la fonction de traitement audio. L’application lit le fichier <code>.cyasm</code> en mémoire. Passez ses octets et la fréquence d’échantillonnage réelle à cette fonction pendant que les deux fils sont au repos.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"L1\" data-line=\"1\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;cyasm/CyASM.h></span></span></span><span class=\"code-line\" id=\"L2\" data-line=\"2\"> </span><span class=\"code-line\" id=\"L3\" data-line=\"3\">cyasm<span class=\"token double-colon punctuation\">::</span>Status <span class=\"token function\">load</span><span class=\"token punctuation\">(</span>cyasm<span class=\"token double-colon punctuation\">::</span>Instrument<span class=\"token operator\">&amp;</span> synth<span class=\"token punctuation\">,</span></span><span class=\"code-line\" id=\"L4\" data-line=\"4\">                   std<span class=\"token double-colon punctuation\">::</span>span<span class=\"token operator\">&lt;</span><span class=\"token keyword\">const</span> std<span class=\"token double-colon punctuation\">::</span>byte<span class=\"token operator\">></span> bytes<span class=\"token punctuation\">,</span> <span class=\"token keyword\">double</span> rate<span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span></span><span class=\"code-line\" id=\"L5\" data-line=\"5\">    cyasm<span class=\"token double-colon punctuation\">::</span>Model model<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L6\" data-line=\"6\">    <span class=\"token keyword\">auto</span> status <span class=\"token operator\">=</span> cyasm<span class=\"token double-colon punctuation\">::</span><span class=\"token function\">readModel</span><span class=\"token punctuation\">(</span>bytes<span class=\"token punctuation\">,</span> model<span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L7\" data-line=\"7\">    <span class=\"token keyword\">if</span> <span class=\"token punctuation\">(</span>status <span class=\"token operator\">!=</span> cyasm<span class=\"token double-colon punctuation\">::</span>Status<span class=\"token double-colon punctuation\">::</span>ok<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L8\" data-line=\"8\">        <span class=\"token keyword\">return</span> status<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L9\" data-line=\"9\">    status <span class=\"token operator\">=</span> synth<span class=\"token punctuation\">.</span><span class=\"token function\">prepare</span><span class=\"token punctuation\">(</span>rate<span class=\"token punctuation\">,</span> <span class=\"token punctuation\">{</span><span class=\"token punctuation\">.</span>voices <span class=\"token operator\">=</span> <span class=\"token number\">16</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L10\" data-line=\"10\">    <span class=\"token keyword\">if</span> <span class=\"token punctuation\">(</span>status <span class=\"token operator\">!=</span> cyasm<span class=\"token double-colon punctuation\">::</span>Status<span class=\"token double-colon punctuation\">::</span>ok<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L11\" data-line=\"11\">        <span class=\"token keyword\">return</span> status<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L12\" data-line=\"12\">    <span class=\"token keyword\">return</span> synth<span class=\"token punctuation\">.</span><span class=\"token function\">setModel</span><span class=\"token punctuation\">(</span>model<span class=\"token punctuation\">.</span>sound<span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L13\" data-line=\"13\"><span class=\"token punctuation\">}</span></span></code></pre></div><p>Démarrez la lecture uniquement après <code>Status::ok</code>. L’instrument conserve le son partagé quand le modèle local sort de portée. En cas d’échec de la lecture, consultez <a href=\"#/fr/files/errors\">les erreurs de fichier</a>.</p>\n<h2 id=\"events\">Placer les événements dans un bloc<a class=\"heading-anchor\" href=\"#/fr/playback/events\" aria-label=\"Lien vers Placer les événements dans un bloc\">#</a></h2><p>Ici, l’application fournit deux canaux de 256 flottants chacun, accessibles en écriture. Envoyez l’attaque une seule fois. À la trame 128, la hauteur visée monte d’un demi-ton. Le rapport s’applique à la note d’identifiant 7.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;array></span></span></span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;cyasm/CyASM.h></span></span></span><span class=\"code-line\" id=\"code-2-L3\" data-line=\"3\"> </span><span class=\"code-line\" id=\"code-2-L4\" data-line=\"4\">cyasm<span class=\"token double-colon punctuation\">::</span>Status <span class=\"token function\">firstBlock</span><span class=\"token punctuation\">(</span>cyasm<span class=\"token double-colon punctuation\">::</span>Instrument<span class=\"token operator\">&amp;</span> synth<span class=\"token punctuation\">,</span></span><span class=\"code-line\" id=\"code-2-L5\" data-line=\"5\">                         <span class=\"token keyword\">float</span><span class=\"token operator\">*</span> left<span class=\"token punctuation\">,</span> <span class=\"token keyword\">float</span><span class=\"token operator\">*</span> right<span class=\"token punctuation\">)</span> <span class=\"token keyword\">noexcept</span> <span class=\"token punctuation\">{</span></span><span class=\"code-line\" id=\"code-2-L6\" data-line=\"6\">    <span class=\"token keyword\">float</span><span class=\"token operator\">*</span> channels<span class=\"token punctuation\">[</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">{</span>left<span class=\"token punctuation\">,</span> right<span class=\"token punctuation\">}</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-2-L7\" data-line=\"7\">    <span class=\"token keyword\">const</span> std<span class=\"token double-colon punctuation\">::</span>array events<span class=\"token punctuation\">{</span></span><span class=\"code-line\" id=\"code-2-L8\" data-line=\"8\">        cyasm<span class=\"token double-colon punctuation\">::</span><span class=\"token class-name\">Event</span><span class=\"token double-colon punctuation\">::</span><span class=\"token function\">noteOn</span><span class=\"token punctuation\">(</span><span class=\"token number\">0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">7</span><span class=\"token punctuation\">,</span> <span class=\"token number\">69</span><span class=\"token punctuation\">,</span> <span class=\"token number\">0.8</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">,</span></span><span class=\"code-line\" id=\"code-2-L9\" data-line=\"9\">        cyasm<span class=\"token double-colon punctuation\">::</span><span class=\"token class-name\">Event</span><span class=\"token double-colon punctuation\">::</span><span class=\"token function\">pitch</span><span class=\"token punctuation\">(</span><span class=\"token number\">128</span><span class=\"token punctuation\">,</span> <span class=\"token number\">7</span><span class=\"token punctuation\">,</span> <span class=\"token number\">1.059463</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"code-2-L10\" data-line=\"10\">    <span class=\"token punctuation\">}</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-2-L11\" data-line=\"11\">    <span class=\"token keyword\">return</span> synth<span class=\"token punctuation\">.</span><span class=\"token function\">process</span><span class=\"token punctuation\">(</span>cyasm<span class=\"token double-colon punctuation\">::</span><span class=\"token generic-function\"><span class=\"token function\">AudioBlock</span><span class=\"token generic class-name\"><span class=\"token operator\">&lt;</span><span class=\"token keyword\">float</span><span class=\"token operator\">></span></span></span><span class=\"token punctuation\">(</span>channels<span class=\"token punctuation\">,</span> <span class=\"token number\">2</span><span class=\"token punctuation\">,</span> <span class=\"token number\">256</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">,</span> events<span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-2-L12\" data-line=\"12\"><span class=\"token punctuation\">}</span></span></code></pre></div><p>Appelez <code>process(block)</code> sans événement pour les blocs suivants. Pour relâcher la note plus tard, passez un tableau contenant <code>cyasm::Event::noteOff(0, 7)</code> au début du bloc choisi.</p>\n<table>\n<thead>\n<tr>\n<th>Événement</th>\n<th>Effet</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>noteOn(frame, id, note, velocity)</code></td>\n<td>Note MIDI de 0 à 127, fractions comprises. Vélocité de 0 à 1. Donnez des identifiants distincts aux notes qui se chevauchent.</td>\n</tr>\n<tr>\n<td><code>pitch(frame, id, ratio)</code></td>\n<td>1 donne la hauteur initiale. Le rapport doit rester entre 1/16 et 16.</td>\n</tr>\n<tr>\n<td><code>noteOff(frame, id)</code></td>\n<td>Relâche la note de cet identifiant. La pédale enfoncée retarde le relâchement.</td>\n</tr>\n<tr>\n<td><code>pedal(frame, down)</code></td>\n<td>Actionne la pédale de maintien de l’instrument.</td>\n</tr>\n<tr>\n<td><code>EventType::allNotesOff</code></td>\n<td>Relâche toutes les touches en respectant la pédale.</td>\n</tr>\n<tr>\n<td><code>EventType::allSoundOff</code></td>\n<td>Coupe tous les sons après un fondu court.</td>\n</tr>\n</tbody></table>\n<h2 id=\"blocks\">Assurer un traitement régulier<a class=\"heading-anchor\" href=\"#/fr/playback/blocks\" aria-label=\"Lien vers Assurer un traitement régulier\">#</a></h2><p>Passez un ou deux canaux séparés en <code>float</code> ou <code>double</code>. CyASM remplace le contenu de la sortie. Effectuez le mixage dans l’application. Les décalages commencent à zéro et doivent rester inférieurs à la longueur du bloc. Triez les événements par décalage croissant en conservant l’ordre des événements simultanés.</p>\n<p>Un événement invalide entraîne le refus du bloc entier sans modifier l’état ni la sortie. Contrôlez le statut renvoyé et mettez le tampon de l’application à zéro en cas d’échec. Si la taille des blocs change, recalculez les décalages dans chaque bloc en gardant les mêmes instants absolus.</p>\n",
+      "text": "Charger avant de démarrer le son # Créez un cyasm::Instrument en dehors de la fonction de traitement audio. L’application lit le fichier .cyasm en mémoire. Passez ses octets et la fréquence d’échantillonnage réelle à cette fonction pendant que les deux fils sont au repos. cpp Copier # include <cyasm/CyASM.h> cyasm :: Status load ( cyasm :: Instrument & synth , std :: span < const std :: byte > bytes , double rate ) { cyasm :: Model model ; auto status = cyasm :: readModel ( bytes , model ) ; if ( status != cyasm :: Status :: ok ) return status ; status = synth . prepare ( rate , { . voices = 16 } ) ; if ( status != cyasm :: Status :: ok ) return status ; return synth . setModel ( model . sound ) ; } Démarrez la lecture uniquement après Status::ok . L’instrument conserve le son partagé quand le modèle local sort de portée. En cas d’échec de la lecture, consultez les erreurs de fichier . Placer les événements dans un bloc # Ici, l’application fournit deux canaux de 256 flottants chacun, accessibles en écriture. Envoyez l’attaque une seule fois. À la trame 128, la hauteur visée monte d’un demi-ton. Le rapport s’applique à la note d’identifiant 7. cpp Copier # include <array> # include <cyasm/CyASM.h> cyasm :: Status firstBlock ( cyasm :: Instrument & synth , float * left , float * right ) noexcept { float * channels [ ] { left , right } ; const std :: array events { cyasm :: Event :: noteOn ( 0 , 7 , 69 , 0.8 ) , cyasm :: Event :: pitch ( 128 , 7 , 1.059463 ) } ; return synth . process ( cyasm :: AudioBlock < float > ( channels , 2 , 256 ) , events ) ; } Appelez process(block) sans événement pour les blocs suivants. Pour relâcher la note plus tard, passez un tableau contenant cyasm::Event::noteOff(0, 7) au début du bloc choisi. Événement Effet noteOn(frame, id, note, velocity) Note MIDI de 0 à 127, fractions comprises. Vélocité de 0 à 1. Donnez des identifiants distincts aux notes qui se chevauchent. pitch(frame, id, ratio) 1 donne la hauteur initiale. Le rapport doit rester entre 1/16 et 16. noteOff(frame, id) Relâche la note de cet identifiant. La pédale enfoncée retarde le relâchement. pedal(frame, down) Actionne la pédale de maintien de l’instrument. EventType::allNotesOff Relâche toutes les touches en respectant la pédale. EventType::allSoundOff Coupe tous les sons après un fondu court. Assurer un traitement régulier # Passez un ou deux canaux séparés en float ou double . CyASM remplace le contenu de la sortie. Effectuez le mixage dans l’application. Les décalages commencent à zéro et doivent rester inférieurs à la longueur du bloc. Triez les événements par décalage croissant en conservant l’ordre des événements simultanés. Un événement invalide entraîne le refus du bloc entier sans modifier l’état ni la sortie. Contrôlez le statut renvoyé et mettez le tampon de l’application à zéro en cas d’échec. Si la taille des blocs change, recalculez les décalages dans chaque bloc en gardant les mêmes instants absolus. #include <cyasm/CyASM.h> cyasm::Status load(cyasm::Instrument& synth, std::span<const std::byte> bytes, double rate) { cyasm::Model model; auto status = cyasm::readModel(bytes, model); if (status != cyasm::Status::ok) return status; status = synth.prepare(rate, {.voices = 16}); if (status != cyasm::Status::ok) return status; return synth.setModel(model.sound); } #include <array> #include <cyasm/CyASM.h> cyasm::Status firstBlock(cyasm::Instrument& synth, float* left, float* right) noexcept { float* channels[]{left, right}; const std::array events{ cyasm::Event::noteOn(0, 7, 69, 0.8), cyasm::Event::pitch(128, 7, 1.059463) }; return synth.process(cyasm::AudioBlock<float>(channels, 2, 256), events); }",
+      "headings": [
+        {
+          "id": "load",
+          "text": "Charger avant de démarrer le son",
+          "level": 2
+        },
+        {
+          "id": "events",
+          "text": "Placer les événements dans un bloc",
+          "level": 2
+        },
+        {
+          "id": "blocks",
+          "text": "Assurer un traitement régulier",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "L13",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4",
+        "code-2-L5",
+        "code-2-L6",
+        "code-2-L7",
+        "code-2-L8",
+        "code-2-L9",
+        "code-2-L10",
+        "code-2-L11",
+        "code-2-L12"
+      ],
+      "searchSections": [
+        {
+          "anchor": "load",
+          "start": 35,
+          "end": 898
+        },
+        {
+          "anchor": "events",
+          "start": 936,
+          "end": 2329
+        },
+        {
+          "anchor": "blocks",
+          "start": 2363,
+          "end": 2963
+        }
+      ],
+      "languages": [
+        "cpp"
+      ],
+      "code": "#include <cyasm/CyASM.h>\n\ncyasm::Status load(cyasm::Instrument& synth,\n                   std::span<const std::byte> bytes, double rate) {\n    cyasm::Model model;\n    auto status = cyasm::readModel(bytes, model);\n    if (status != cyasm::Status::ok)\n        return status;\n    status = synth.prepare(rate, {.voices = 16});\n    if (status != cyasm::Status::ok)\n        return status;\n    return synth.setModel(model.sound);\n}\n#include <array>\n#include <cyasm/CyASM.h>\n\ncyasm::Status firstBlock(cyasm::Instrument& synth,\n                         float* left, float* right) noexcept {\n    float* channels[]{left, right};\n    const std::array events{\n        cyasm::Event::noteOn(0, 7, 69, 0.8),\n        cyasm::Event::pitch(128, 7, 1.059463)\n    };\n    return synth.process(cyasm::AudioBlock<float>(channels, 2, 256), events);\n}",
+      "assets": [],
+      "links": [
+        "#/fr/files/errors"
+      ],
+      "kind": "guide",
+      "revision": "cb4cd07a9057"
+    }
+  ]
+}
